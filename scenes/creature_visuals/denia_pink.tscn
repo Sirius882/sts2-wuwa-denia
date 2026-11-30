@@ -1,28 +1,19 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=5 format=3]
 
-[ext_resource type="Texture2D" path="res://images/characters/denia/realtime_pink/frames.webp" id="1"]
-
-[ext_resource type="Texture2D" path="res://images/characters/denia/realtime_black/frames.webp" id="2"]
-
-[sub_resource type="AtlasTexture" id="pink_0"]
-atlas = ExtResource("1")
-region = Rect2(0, 0, 592, 600)
+[ext_resource type="Texture2D" path="res://images/packed/character_select/denia_pink.png" id="1"]
+[ext_resource type="Texture2D" path="res://images/packed/character_select/denia_black.png" id="2"]
 
 [sub_resource type="SpriteFrames" id="pink_frames"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": SubResource("pink_0")}],
+"frames": [{"duration": 1.0, "texture": ExtResource("1")}],
 "loop": true,
 "name": &"idle",
 "speed": 1.0
 }]
 
-[sub_resource type="AtlasTexture" id="dark_0"]
-atlas = ExtResource("2")
-region = Rect2(0, 0, 592, 600)
-
 [sub_resource type="SpriteFrames" id="dark_frames"]
 animations = [{
-"frames": [{"duration": 1.0, "texture": SubResource("dark_0")}],
+"frames": [{"duration": 1.0, "texture": ExtResource("2")}],
 "loop": true,
 "name": &"idle",
 "speed": 1.0
@@ -35,7 +26,7 @@ unique_name_in_owner = true
 
 [node name="PinkVisuals" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -150)
-scale = Vector2(0.5859375, 0.5859375)
+scale = Vector2(0.14662757, 0.14662757)
 visible = true
 sprite_frames = SubResource("pink_frames")
 animation = &"idle"
@@ -43,7 +34,7 @@ autoplay = "idle"
 
 [node name="DarkVisuals" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -150)
-scale = Vector2(0.5859375, 0.5859375)
+scale = Vector2(0.14513788, 0.14513788)
 visible = false
 sprite_frames = SubResource("dark_frames")
 animation = &"idle"

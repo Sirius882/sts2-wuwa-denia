@@ -359,9 +359,7 @@ public static class DeniaFormPatch
         catch { }
     }
 
-    internal static readonly string[] AttackVisualNames = [DeniaSingleHitVisual.NodeName,
-        DeniaPinkMultiAttackVisual.MultiNodeName, DeniaDarkFourAttackVisual.FourNodeName,
-        "VideoSingleHit", "VideoMultiHit", "VideoTripleHit", "VideoFourHit"];
+    internal static readonly string[] AttackVisualNames = ["VideoSingleHit", "VideoMultiHit", "VideoTripleHit", "VideoFourHit"];
 
     private static void ApplyBaseLayout(
         Dictionary<NCreature, TextureRect> map,
@@ -380,7 +378,8 @@ public static class DeniaFormPatch
         if (idle != null && GodotObject.IsInstanceValid(idle))
         {
             idle.Position = size * 0.5f;
-            idle.Scale = Vector2.One * (size.Y / BodyReferenceHeight);
+            float frameHeight = idle.SpriteFrames?.GetFrameTexture("idle", 0)?.GetHeight() ?? BodyReferenceHeight;
+            idle.Scale = Vector2.One * (size.Y / Math.Max(1f, frameHeight));
         }
         Place(rect.GetNodeOrNull<DeniaFlowIdleVisual>("Body/RealtimeIdle"));
         foreach (var name in AttackVisualNames) Place(rect.GetNodeOrNull<DeniaSingleHitVisual>(name));
@@ -433,6 +432,7 @@ public static class DeniaFormPatch
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             MouseFilter = Control.MouseFilterEnum.Ignore,
+            ClipContents = false,
             Visible = false,
             Modulate = Colors.White
         };
@@ -588,11 +588,10 @@ public partial class DeniaFormOverlaySync : Node
                 ? fourHit ? "dark_4hit" : tripleHit ? "dark_3hit" : multiHit ? "dark_2hit" : "dark_1hit"
                 : multiHit ? "pink_2hit" : "pink_1hit";
             bool video = !_useCodeAnimation;
-            tripleHit = video && isBlack && tripleHit && !fourHit;
-            var nodeName = video
-                ? fourHit ? "VideoFourHit" : tripleHit ? "VideoTripleHit" : multiHit ? "VideoMultiHit" : "VideoSingleHit"
-                : fourHit ? DeniaDarkFourAttackVisual.FourNodeName : multiHit ? DeniaPinkMultiAttackVisual.MultiNodeName : DeniaSingleHitVisual.NodeName;
-            string? videoClip = video ? clip : null;
+            if (!video) return null;
+            tripleHit = isBlack && tripleHit && !fourHit;
+            var nodeName = fourHit ? "VideoFourHit" : tripleHit ? "VideoTripleHit" : multiHit ? "VideoMultiHit" : "VideoSingleHit";
+            string videoClip = clip;
             _singleHit = overlay.GetNodeOrNull<DeniaSingleHitVisual>(nodeName);
             if (!GodotObject.IsInstanceValid(_singleHit))
             {
@@ -612,23 +611,18 @@ public partial class DeniaFormOverlaySync : Node
                     return null;
                 }
                 _singleHit.Finished += () => {
-                    // 倒放起身的坐姿端已推进待机相位，恢复同一相位避免回到旧时钟时跳动。
-                    if (_singleHit?.LeadInDuration > 0)
-                        overlay.GetNodeOrNull<DeniaFlowIdleVisual>("Body/RealtimeIdle")?.Seek(_singleHit.IdleHandoffClock);
-                    if (_singleHit is { UsingVideo: true } && isBlack && !_useCodeAnimation)
+                    if (_singleHit is { UsingVideo: true } && isBlack)
                         overlay.GetNodeOrNull<DeniaFlowIdleVisual>("Body/RealtimeIdle")?.Seek(0);
                     ResetBodyAnimation();
                     StopSingleHit();
                 };
             }
-            if (video && !_singleHit.UsingVideo) return null;
+            if (!_singleHit.UsingVideo) return null;
             EnsureParentAllowsOverflow();
             DeniaFormPatch.SyncOverlayLayout(_creatureNode);
             bool fast = DeniaFormPatch.IsFastMode();
             float speed = fast ? 3 : 1;
-            if (isBlack || video) _singleHit.Play(speed, holdAtImpact: true);
-            else _singleHit.PlayWithPinkStandup(speed,
-                overlay.GetNodeOrNull<DeniaFlowIdleVisual>("Body/RealtimeIdle")?.Clock ?? 0, holdAtImpact: true);
+            _singleHit.Play(speed, holdAtImpact: true);
             SetBodyVisible(overlay, false);
             return _singleHit;
         }
@@ -663,8 +657,7 @@ public partial class DeniaFormOverlaySync : Node
         if (_singleHit?.Playing == true && !_singleHit.CanBeInterrupted) return;
         StopSingleHit();
         var preview = new DeniaAnimationPreview { Name = "AnimationPreview", Kind = kind,
-            Speed = DeniaFormPatch.IsFastMode() ? 3 : 1,
-            IdleClock = _pink?.GetNodeOrNull<DeniaFlowIdleVisual>("Body/RealtimeIdle")?.Clock ?? 0 };
+            Speed = DeniaFormPatch.IsFastMode() ? 3 : 1 };
         try
         {
             _preview = preview;
@@ -695,6 +688,7 @@ public partial class DeniaFormOverlaySync : Node
         _useCodeAnimation = DeniaModConfig.UseCodeAnimation;
         foreach (var overlay in new[] { _pink, _black })
             overlay?.GetNodeOrNull<DeniaFlowIdleVisual>("Body/RealtimeIdle")?.SetVideoPlayback(!_useCodeAnimation);
+        if (_useCodeAnimation) EnsureParentAllowsOverflow();
         ResetBodyAnimation();
     }
 

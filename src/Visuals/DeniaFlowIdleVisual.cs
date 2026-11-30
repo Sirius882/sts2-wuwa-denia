@@ -3,23 +3,12 @@ using Godot;
 
 namespace Denia;
 
-/// <summary>两态共用的光流待机时钟、资源与动作显隐绑定；各自保留原素材的循环和特效。</summary>
+/// <summary>两态共用的战斗视频时钟、显隐与音频同步绑定。</summary>
 public abstract partial class DeniaFlowIdleVisual : Node2D
 {
-    protected abstract string Assets { get; }
-    protected abstract string ShaderPath { get; }
-    public abstract double DurationSeconds { get; }
-    public abstract int FrameCount { get; }
     public abstract float LayoutHeight { get; }
-    public abstract Vector2 DesignOrigin { get; }
-    protected virtual bool WrapFrames => false;
     protected virtual bool Loop => true;
-    protected virtual bool UsesTracking => true;
-    protected virtual Vector2 CanvasSize => new(592, 600);
-    protected ShaderMaterial FlowMaterial = null!;
-    protected float[] BubbleCy = null!, OrbX = null!, OrbY = null!;
     protected bool Flip;
-    private ColorRect? _body;
     private DeniaBattleVideo? _video;
     private bool _requestedVideo;
     private bool _videoUnavailable;
@@ -27,8 +16,11 @@ public abstract partial class DeniaFlowIdleVisual : Node2D
     internal bool LoadVideoOnReady { get; init; } = true;
     internal bool VideoPlaybackRequested => _requestedVideo;
     internal bool UsingVideo => _video != null && _requestedVideo && !_videoUnavailable;
-    internal bool HasBody => _requestedVideo ? _video != null : _body != null;
-    internal double PlaybackDuration => _video != null && _requestedVideo ? _video.Duration : DurationSeconds;
+    protected virtual bool HasCodeRig => false;
+    protected virtual bool UsingCodeRig => false;
+    protected virtual double CodePlaybackDuration => 0;
+    internal bool HasBody => UsingVideo || UsingCodeRig;
+    internal double PlaybackDuration => UsingVideo ? _video!.Duration : (UsingCodeRig ? CodePlaybackDuration : 0);
     protected double[]? VideoImpacts => _video?.Impacts;
     private AudioStreamPlayer? _videoAudio;
     private AudioStream? _playingStream;
@@ -57,66 +49,38 @@ public abstract partial class DeniaFlowIdleVisual : Node2D
             if (_video != null) AddChild(_video.Sprite);
             else _videoUnavailable = true;
         }
-        if (!enable && _body == null) InitializeCodeBody();
-        if (_body != null) _body.Visible = !enable;
         if (_video != null) _video.Sprite.Visible = enable;
+        SetCodePlayback(!enable);
         SetFacing(Flip);
         Seek(_clock);
-    }
-
-    private void InitializeCodeBody()
-    {
-        var tracking = GD.Load<Resource>(Assets + "tracking.tres")
-            ?? throw new InvalidOperationException($"Idle tracking resource is missing: {Assets}");
-        if (UsesTracking)
-        {
-            BubbleCy = tracking.GetMeta("bubble_cy").AsFloat32Array();
-            OrbX = tracking.GetMeta("orb_x").AsFloat32Array();
-            OrbY = tracking.GetMeta("orb_y").AsFloat32Array();
-            if (BubbleCy.Length != FrameCount || OrbX.Length != FrameCount || OrbY.Length != FrameCount)
-                throw new InvalidOperationException($"Idle requires {FrameCount} tracking samples: {Assets}");
-        }
-        FlowMaterial = new ShaderMaterial { Shader = GD.Load<Shader>(ShaderPath) };
-        var frames = GD.Load<Texture2D>(Assets + "frames.webp");
-        var flow = GD.Load<Texture2D>(Assets + "flow.png");
-        if (FlowMaterial.Shader == null || frames == null || flow == null)
-            throw new InvalidOperationException($"Idle shader or textures are missing: {Assets}");
-        FlowMaterial.SetShaderParameter("frames", frames);
-        FlowMaterial.SetShaderParameter("flow_fields", flow);
-        _body = new ColorRect {
-            Name = "FlowBody", Position = -DesignOrigin, Size = CanvasSize,
-            MouseFilter = Control.MouseFilterEnum.Ignore, Material = FlowMaterial, ShowBehindParent = true };
-        AddChild(_body);
     }
 
     public virtual void SetFacing(bool flip)
     {
         Flip = flip;
-        if (_requestedVideo) _video?.SetFacing(flip);
-        else if (_body != null)
-        {
-            FlowMaterial.SetShaderParameter("flip_h", flip);
-            // 黑态原素材的内容中心偏左，镜像必须围绕角色锚点而非画布中央。
-            _body.Position = flip ? new Vector2(DesignOrigin.X - CanvasSize.X, -DesignOrigin.Y) : -DesignOrigin;
-        }
-        QueueRedraw();
+        if (UsingVideo) _video!.SetFacing(flip);
+        if (UsingCodeRig) UpdateCodeFacing(flip);
     }
 
     protected void SetBodyOpacity(float alpha)
     {
-        var color = new Color(1, 1, 1, alpha);
-        if (_body != null) _body.Modulate = color;
-        if (_video != null) _video.Sprite.Modulate = color;
+        if (_video != null) _video.Sprite.Modulate = new Color(1, 1, 1, alpha);
+        if (UsingCodeRig) SetCodeOpacity(alpha);
     }
 
     public void Seek(double seconds)
     {
         if (!double.IsFinite(seconds)) throw new ArgumentOutOfRangeException(nameof(seconds));
-        double duration = PlaybackDuration;
-        _clock = Loop ? ((seconds % duration) + duration) % duration : Math.Clamp(seconds, 0, duration);
-        if (_requestedVideo)
+        if (!UsingVideo && !UsingCodeRig)
         {
-            if (!UsingVideo) return;
+            _clock = 0;
+            return;
+        }
+        double duration = PlaybackDuration;
+        _clock = duration <= 0 ? 0
+            : Loop ? ((seconds % duration) + duration) % duration : Math.Clamp(seconds, 0, duration);
+        if (UsingVideo)
+        {
             try { _video!.Seek(_clock, Flip); }
             catch (Exception exception)
             {
@@ -124,27 +88,37 @@ public abstract partial class DeniaFlowIdleVisual : Node2D
                 StopVideoAudio();
                 _videoUnavailable = true;
             }
-            return;
         }
-        double frame = _clock / PlaybackDuration * (WrapFrames ? FrameCount : FrameCount - 1);
-        int index = Math.Min((int)frame, FrameCount - 1);
-        FlowMaterial.SetShaderParameter("frame_index", index);
-        FlowMaterial.SetShaderParameter("fraction", (float)(frame - index));
-        UpdateFlowParameters();
-        QueueRedraw();
+        else if (UsingCodeRig)
+        {
+            SeekCode(_clock);
+        }
     }
-
-    protected virtual void UpdateFlowParameters() { }
 
     public override void _Process(double delta)
     {
-        if (IsVisibleInTree())
+        if (!IsVisibleInTree())
+        {
+            StopVideoAudio();
+            return;
+        }
+        if (UsingVideo)
         {
             Seek(_clock + delta);
-            if (UsingVideo) SyncVideoAudio(GetVideoAudio(), _clock, 1, false);
+            SyncVideoAudio(GetVideoAudio(), _clock, 1, false);
         }
-        else StopVideoAudio();
+        else
+        {
+            StopVideoAudio();
+            if (UsingCodeRig) TickCodeRig(delta);
+        }
     }
+
+    protected virtual void SetCodePlayback(bool enable) { }
+    protected virtual void UpdateCodeFacing(bool flip) { }
+    protected virtual void SeekCode(double seconds) { }
+    protected virtual void SetCodeOpacity(float alpha) { }
+    internal virtual void TickCodeRig(double delta) { }
 
     internal void SyncVideoAudio(AudioStream? stream, double clock, float speed, bool held)
     {
@@ -187,16 +161,5 @@ public abstract partial class DeniaFlowIdleVisual : Node2D
     public override void _Notification(int what)
     {
         if (what == NotificationPredelete) _video?.Dispose();
-    }
-
-    protected float Track(float[] values)
-    {
-        double frame = _clock / PlaybackDuration * (WrapFrames ? FrameCount : FrameCount - 1);
-        int i = Math.Min((int)frame, FrameCount - 1);
-        float f = (float)(frame - i);
-        int Index(int n) => WrapFrames ? (n + FrameCount) % FrameCount : Math.Clamp(n, 0, FrameCount - 1);
-        float a = values[Index(i - 1)], b = values[i], c = values[Index(i + 1)], d = values[Index(i + 2)];
-        return 0.5f * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f
-            + (-a + 3 * b - 3 * c + d) * f * f * f);
     }
 }

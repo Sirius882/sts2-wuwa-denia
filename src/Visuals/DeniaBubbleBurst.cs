@@ -9,6 +9,7 @@ public partial class DeniaBubbleBurst : Node2D
     private readonly float[] _radii = new float[10], _lifetimes = new float[10];
     private static readonly Vector2[] PinkStar = [new(0, -1.5f), new(0.35f, -0.35f), new(1.5f, 0), new(0.35f, 0.35f),
         new(0, 1.5f), new(-0.35f, 0.35f), new(-1.5f, 0), new(-0.35f, -0.35f)];
+    private static readonly Vector2[] StarShape = MakeStarShape();
     internal const string EnergyIconPath = "res://images/ui/combat/denia_energy_icon_big.png";
     private Texture2D? _energyIcon;
 
@@ -55,7 +56,7 @@ public partial class DeniaBubbleBurst : Node2D
             }
             else if (IsBlack)
             {
-                DeniaBlackIdleVisual.DrawFourPointStar(this, p, radius * 0.9f * ratio,
+                DrawFourPointStar(this, p, radius * 0.9f * ratio,
                     new Color("7ce0ff"), Colors.White, ratio);
             }
             else
@@ -80,5 +81,30 @@ public partial class DeniaBubbleBurst : Node2D
         canvas.DrawSetTransform(center, 0, Vector2.One * (radius * 0.75f * opacity));
         canvas.DrawColoredPolygon(PinkStar, new Color(1, 225 / 255f, 252 / 255f, opacity));
         canvas.DrawSetTransform(Vector2.Zero);
+    }
+
+    internal static void DrawFourPointStar(CanvasItem canvas, Vector2 pos, float size, Color color, Color core, float alpha)
+    {
+        if (alpha <= 0.02f) return;
+        var points = new Vector2[StarShape.Length];
+        for (int i = 0; i < points.Length; i++) points[i] = pos + StarShape[i] * size;
+        color.A *= Mathf.Clamp(alpha, 0, 1);
+        core.A *= Mathf.Clamp(alpha, 0, 1);
+        canvas.DrawColoredPolygon(points, color);
+        canvas.DrawCircle(pos, size * 0.24f, core, true, -1, true);
+    }
+
+    private static Vector2[] MakeStarShape()
+    {
+        var points = new Vector2[32];
+        Vector2 start = new(0, -1.35f), control = new(0.16f, -0.16f), end = new(1.35f, 0);
+        for (int side = 0; side < 4; side++)
+        for (int i = 0; i < 8; i++)
+        {
+            float f = i / 8f;
+            points[side * 8 + i] = (start * (1 - f) * (1 - f) + control * 2 * (1 - f) * f + end * f * f)
+                .Rotated(side * Mathf.Pi * 0.5f);
+        }
+        return points;
     }
 }

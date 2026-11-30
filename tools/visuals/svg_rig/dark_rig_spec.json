@@ -1,0 +1,845 @@
+{
+  "layout_height": 1080.0,
+  "oversample": 2.0,
+  "origin_px": [
+    468.0,
+    1223.0
+  ],
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "len": 60.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "LegsBase",
+      "parent": "Root",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "len": 460.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "Hip",
+      "parent": "Root",
+      "pos": [
+        0.0,
+        -563.0
+      ],
+      "len": 65.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ThighL",
+      "parent": "Hip",
+      "pos": [
+        47.0,
+        20.0
+      ],
+      "len": 225.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "CalfL",
+      "parent": "ThighL",
+      "pos": [
+        3.0,
+        225.0
+      ],
+      "len": 225.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "FootL",
+      "parent": "CalfL",
+      "pos": [
+        12.0,
+        225.0
+      ],
+      "len": 58.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ThighR",
+      "parent": "Hip",
+      "pos": [
+        -30.0,
+        20.0
+      ],
+      "len": 220.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "CalfR",
+      "parent": "ThighR",
+      "pos": [
+        -20.0,
+        220.0
+      ],
+      "len": 200.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "FootR",
+      "parent": "CalfR",
+      "pos": [
+        -6.0,
+        200.0
+      ],
+      "len": 56.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "SkirtFront",
+      "parent": "Hip",
+      "pos": [
+        0.0,
+        -35.0
+      ],
+      "len": 220.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "CapeBackL1",
+      "parent": "Hip",
+      "pos": [
+        -183.0,
+        105.0
+      ],
+      "len": 115.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "CapeBackL2",
+      "parent": "CapeBackL1",
+      "pos": [
+        -52.0,
+        108.0
+      ],
+      "len": 115.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "CapeBackR1",
+      "parent": "Hip",
+      "pos": [
+        170.0,
+        105.0
+      ],
+      "len": 120.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "CapeBackR2",
+      "parent": "CapeBackR1",
+      "pos": [
+        38.0,
+        108.0
+      ],
+      "len": 115.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "Spine",
+      "parent": "Hip",
+      "pos": [
+        12.0,
+        -65.0
+      ],
+      "len": 108.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "pos": [
+        4.0,
+        -108.0
+      ],
+      "len": 110.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ChestBreathing",
+      "parent": "Chest",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "len": 90.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClavicleAnchor",
+      "parent": "ChestBreathing",
+      "pos": [
+        -10.0,
+        -131.0
+      ],
+      "len": 28.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ShoulderL",
+      "parent": "Chest",
+      "pos": [
+        88.0,
+        -77.0
+      ],
+      "len": 40.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ArmL",
+      "parent": "ShoulderL",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "len": 96.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HandL",
+      "parent": "ArmL",
+      "pos": [
+        48.0,
+        -45.0
+      ],
+      "len": 78.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ShoulderR",
+      "parent": "Chest",
+      "pos": [
+        -76.0,
+        -135.0
+      ],
+      "len": 40.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ArmR",
+      "parent": "ShoulderR",
+      "pos": [
+        0.0,
+        0.0
+      ],
+      "len": 265.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClawTail1R",
+      "parent": "Chest",
+      "pos": [
+        -56.0,
+        -54.0
+      ],
+      "len": 365.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClawTail2R",
+      "parent": "ClawTail1R",
+      "pos": [
+        -310.0,
+        -190.0
+      ],
+      "len": 450.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClawHandR",
+      "parent": "ClawTail2R",
+      "pos": [
+        -200.0,
+        405.0
+      ],
+      "len": 445.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClawTail1L",
+      "parent": "Chest",
+      "pos": [
+        24.0,
+        51.0
+      ],
+      "len": 515.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClawTail2L",
+      "parent": "ClawTail1L",
+      "pos": [
+        340.0,
+        390.0
+      ],
+      "len": 435.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "ClawHandL",
+      "parent": "ClawTail2L",
+      "pos": [
+        165.0,
+        -400.0
+      ],
+      "len": 465.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "pos": [
+        -16.0,
+        -151.0
+      ],
+      "len": 50.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "pos": [
+        0.0,
+        -50.0
+      ],
+      "len": 152.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "Ahoge",
+      "parent": "Head",
+      "pos": [
+        -26.0,
+        -152.0
+      ],
+      "len": 45.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HaloFloat",
+      "parent": "Chest",
+      "pos": [
+        -30.0,
+        -460.0
+      ],
+      "len": 48.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HairBack1",
+      "parent": "Head",
+      "pos": [
+        -84.0,
+        -90.0
+      ],
+      "len": 170.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HairBack2",
+      "parent": "HairBack1",
+      "pos": [
+        -82.0,
+        170.0
+      ],
+      "len": 170.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HairBack3",
+      "parent": "HairBack2",
+      "pos": [
+        -40.0,
+        170.0
+      ],
+      "len": 125.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HairBackR1",
+      "parent": "Head",
+      "pos": [
+        60.0,
+        -85.0
+      ],
+      "len": 165.0,
+      "rot_deg": 0.0
+    },
+    {
+      "name": "HairBackR2",
+      "parent": "HairBackR1",
+      "pos": [
+        50.0,
+        165.0
+      ],
+      "len": 135.0,
+      "rot_deg": 0.0
+    }
+  ],
+  "layers": [
+    {
+      "id": "ground_shadow",
+      "bone": "Root",
+      "kind": "sprite",
+      "part": "ground_shadow"
+    },
+    {
+      "id": "dark_claw_r",
+      "bone": "ClawHandR",
+      "kind": "path_mesh",
+      "part": "dark_claw_r",
+      "chain": [
+        "Root/Hip/Spine/Chest/ClawTail1R",
+        "Root/Hip/Spine/Chest/ClawTail1R/ClawTail2R",
+        "Root/Hip/Spine/Chest/ClawTail1R/ClawTail2R/ClawHandR"
+      ],
+      "spine": [
+        [
+          -40.0,
+          -790.0
+        ],
+        [
+          -350.0,
+          -980.0
+        ],
+        [
+          -550.0,
+          -575.0
+        ]
+      ],
+      "rigid_y_dir": 1.0
+    },
+    {
+      "id": "dark_claw_l",
+      "bone": "ClawHandL",
+      "kind": "path_mesh",
+      "part": "dark_claw_l",
+      "chain": [
+        "Root/Hip/Spine/Chest/ClawTail1L",
+        "Root/Hip/Spine/Chest/ClawTail1L/ClawTail2L",
+        "Root/Hip/Spine/Chest/ClawTail1L/ClawTail2L/ClawHandL"
+      ],
+      "spine": [
+        [
+          40.0,
+          -685.0
+        ],
+        [
+          380.0,
+          -295.0
+        ],
+        [
+          545.0,
+          -695.0
+        ]
+      ],
+      "rigid_y_dir": -1.0
+    },
+    {
+      "id": "cape_tail_l",
+      "bone": "CapeBackL1",
+      "kind": "mesh",
+      "part": "cape_tail_l",
+      "chain": [
+        "Root/Hip/CapeBackL1",
+        "Root/Hip/CapeBackL1/CapeBackL2"
+      ],
+      "chain_y": [
+        -525.0,
+        -405.0,
+        -280.0
+      ]
+    },
+    {
+      "id": "cape_tail_r",
+      "bone": "CapeBackR1",
+      "kind": "mesh",
+      "part": "cape_tail_r",
+      "chain": [
+        "Root/Hip/CapeBackR1",
+        "Root/Hip/CapeBackR1/CapeBackR2"
+      ],
+      "chain_y": [
+        -485.0,
+        -375.0,
+        -275.0
+      ]
+    },
+    {
+      "id": "hair_back",
+      "bone": "HairBack1",
+      "kind": "dual_hair_mesh",
+      "part": "hair_back",
+      "left_chain": [
+        "Head/HairBack1",
+        "Head/HairBack1/HairBack2",
+        "Head/HairBack1/HairBack2/HairBack3"
+      ],
+      "right_chain": [
+        "Head/HairBackR1",
+        "Head/HairBackR1/HairBackR2"
+      ],
+      "chain_y": [
+        -1020.0,
+        -850.0,
+        -685.0,
+        -540.0
+      ],
+      "split_x": 0.0
+    },
+    {
+      "id": "legs_base",
+      "bone": "LegsBase",
+      "kind": "sprite",
+      "part": "legs_base"
+    },
+    {
+      "id": "arm_l",
+      "bone": "ArmL",
+      "kind": "sprite",
+      "part": "arm_l"
+    },
+    {
+      "id": "torso",
+      "bone": "ChestBreathing",
+      "kind": "sprite",
+      "part": "torso"
+    },
+    {
+      "id": "skirt_front",
+      "bone": "SkirtFront",
+      "kind": "sprite",
+      "part": "skirt_front"
+    },
+    {
+      "id": "arm_r",
+      "bone": "ArmR",
+      "kind": "sprite",
+      "part": "arm_r"
+    },
+    {
+      "id": "hand_l",
+      "bone": "HandL",
+      "kind": "sprite",
+      "part": "hand_l"
+    },
+    {
+      "id": "head_main",
+      "bone": "Head",
+      "kind": "sprite",
+      "part": "head_main"
+    },
+    {
+      "id": "eyes_closed",
+      "bone": "Head",
+      "kind": "sprite",
+      "part": "eyes_closed",
+      "visible": false
+    },
+    {
+      "id": "ahoge",
+      "bone": "Ahoge",
+      "kind": "sprite",
+      "part": "ahoge"
+    },
+    {
+      "id": "halo",
+      "bone": "HaloFloat",
+      "kind": "sprite",
+      "part": "halo"
+    }
+  ],
+  "parts": {
+    "halo": {
+      "id": "halo",
+      "png": "res://images/code_anim/denia_dark/halo.png",
+      "bbox": [
+        -132.5,
+        -1258.5,
+        237.0,
+        125.0
+      ],
+      "size": [
+        474,
+        250
+      ]
+    },
+    "ahoge": {
+      "id": "ahoge",
+      "png": "res://images/code_anim/denia_dark/ahoge.png",
+      "bbox": [
+        -53.0,
+        -1106.0,
+        50.0,
+        44.0
+      ],
+      "size": [
+        100,
+        88
+      ]
+    },
+    "head_main": {
+      "id": "head_main",
+      "png": "res://images/code_anim/denia_dark/head_main.png",
+      "bbox": [
+        -112.0,
+        -1119.0,
+        237.0,
+        254.0
+      ],
+      "size": [
+        474,
+        508
+      ]
+    },
+    "eyes_closed": {
+      "id": "eyes_closed",
+      "png": "res://images/code_anim/denia_dark/eyes_closed.png",
+      "bbox": [
+        -43.0,
+        -995.0,
+        123.0,
+        53.0
+      ],
+      "size": [
+        246,
+        106
+      ]
+    },
+    "arm_r": {
+      "id": "arm_r",
+      "png": "res://images/code_anim/denia_dark/arm_r.png",
+      "bbox": [
+        -209.0,
+        -883.0,
+        166.0,
+        398.0
+      ],
+      "size": [
+        332,
+        796
+      ]
+    },
+    "arm_l": {
+      "id": "arm_l",
+      "png": "res://images/code_anim/denia_dark/arm_l.png",
+      "bbox": [
+        80.0,
+        -881.0,
+        101.0,
+        165.0
+      ],
+      "size": [
+        202,
+        330
+      ]
+    },
+    "hand_l": {
+      "id": "hand_l",
+      "png": "res://images/code_anim/denia_dark/hand_l.png",
+      "bbox": [
+        50.0,
+        -933.0,
+        131.0,
+        97.0
+      ],
+      "size": [
+        262,
+        194
+      ]
+    },
+    "hair_back": {
+      "id": "hair_back",
+      "png": "res://images/code_anim/denia_dark/hair_back.png",
+      "bbox": [
+        -276.0,
+        -1088.0,
+        463.0,
+        568.0
+      ],
+      "size": [
+        926,
+        1136
+      ]
+    },
+    "torso": {
+      "id": "torso",
+      "png": "res://images/code_anim/denia_dark/torso.png",
+      "bbox": [
+        -84.0,
+        -947.0,
+        201.0,
+        235.0
+      ],
+      "size": [
+        402,
+        470
+      ]
+    },
+    "skirt_front": {
+      "id": "skirt_front",
+      "png": "res://images/code_anim/denia_dark/skirt_front.png",
+      "bbox": [
+        -203.0,
+        -759.0,
+        419.0,
+        505.0
+      ],
+      "size": [
+        838,
+        1010
+      ]
+    },
+    "cape_tail_l": {
+      "id": "cape_tail_l",
+      "png": "res://images/code_anim/denia_dark/cape_tail_l.png",
+      "bbox": [
+        -290.0,
+        -477.0,
+        125.0,
+        221.0
+      ],
+      "size": [
+        250,
+        442
+      ]
+    },
+    "cape_tail_r": {
+      "id": "cape_tail_r",
+      "png": "res://images/code_anim/denia_dark/cape_tail_r.png",
+      "bbox": [
+        144.0,
+        -488.0,
+        107.0,
+        234.0
+      ],
+      "size": [
+        214,
+        468
+      ]
+    },
+    "legs_base": {
+      "id": "legs_base",
+      "png": "res://images/code_anim/denia_dark/legs_base.png",
+      "bbox": [
+        -136.0,
+        -525.0,
+        233.0,
+        540.0
+      ],
+      "size": [
+        466,
+        1080
+      ]
+    },
+    "ground_shadow": {
+      "id": "ground_shadow",
+      "png": "res://images/code_anim/denia_dark/ground_shadow.png",
+      "bbox": [
+        -210.0,
+        -54.0,
+        420.0,
+        108.0
+      ],
+      "size": [
+        840,
+        216
+      ]
+    },
+    "vfx_halo_glow": {
+      "id": "vfx_halo_glow",
+      "png": "res://images/code_anim/denia_dark/vfx_halo_glow.png",
+      "bbox": [
+        -130.0,
+        -65.0,
+        260.0,
+        130.0
+      ],
+      "size": [
+        520,
+        260
+      ]
+    },
+    "vfx_clavicle_glow": {
+      "id": "vfx_clavicle_glow",
+      "png": "res://images/code_anim/denia_dark/vfx_clavicle_glow.png",
+      "bbox": [
+        -55.0,
+        -55.0,
+        110.0,
+        110.0
+      ],
+      "size": [
+        220,
+        220
+      ]
+    },
+    "vfx_spark_star": {
+      "id": "vfx_spark_star",
+      "png": "res://images/code_anim/denia_dark/vfx_spark_star.png",
+      "bbox": [
+        -32.0,
+        -32.0,
+        64.0,
+        64.0
+      ],
+      "size": [
+        128,
+        128
+      ]
+    },
+    "vfx_bubble": {
+      "id": "vfx_bubble",
+      "png": "res://images/code_anim/denia_dark/vfx_bubble.png",
+      "bbox": [
+        -28.0,
+        -28.0,
+        56.0,
+        56.0
+      ],
+      "size": [
+        112,
+        112
+      ]
+    },
+    "dark_claw_r": {
+      "id": "dark_claw_r",
+      "png": "res://images/code_anim/denia_dark/dark_claw_r.png",
+      "bbox": [
+        -690.9,
+        -1015.0,
+        656.0,
+        900.0
+      ],
+      "size": [
+        1312,
+        1800
+      ]
+    },
+    "dark_claw_l": {
+      "id": "dark_claw_l",
+      "png": "res://images/code_anim/denia_dark/dark_claw_l.png",
+      "bbox": [
+        33.0,
+        -1195.0,
+        677.5,
+        940.0
+      ],
+      "size": [
+        1355,
+        1880
+      ]
+    }
+  }
+}

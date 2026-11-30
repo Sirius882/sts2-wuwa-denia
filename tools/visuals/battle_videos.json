@@ -11,11 +11,6 @@
     "loop": true,
     "camera": [[0, 238, 241, 145]]
   },
-  "pink_standup": {
-    "frames": 74,
-    "fps": 24,
-    "alpha_atlas": true
-  },
   "pink_1hit": {
     "frames": 274,
     "fps": 60,
