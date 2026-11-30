@@ -15,7 +15,6 @@ ROOT = MOD.parents[1]
 ART = ROOT / 'artResources/Denia/人物形象与动画'
 MASTERS = ART / '战斗视频运行时'
 RECIPE = HERE / 'battle_videos.json'
-STANDUP = MOD / 'images/characters/denia/realtime_pink_standup/frames.webp'
 HEIGHT = 432
 MAGIC = b'DBV2'
 
@@ -25,8 +24,8 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def source_path(name, clip):
-    return ART / f'{name}_video.{"mp4" if clip.get("alpha_atlas") else "mkv"}'
+def source_path(name):
+    return ART / f'{name}_video.mkv'
 
 
 def sample_frames(clip):
@@ -85,31 +84,6 @@ def mix(first, second, weight):
     return x, y, result
 
 
-def standup_frame(frame, index, atlas):
-    import cv2
-    import numpy as np
-
-    # Camera registration against the matching source frame from the animator atlas. The MP4
-    # zooms out for its first half second. Restore the atlas coordinate system before keying.
-    registered = [[0, 1.222, -61.84, -14.32], [4, 1.178, -54.62, -10.85],
-                  [8, 1.142, -47.52, -7.0], [12, 1.112, -40.1, 0.2]]
-    scale, x, y = [np.interp(index, [r[0] for r in registered], [r[k] for r in registered])
-                   for k in (1, 2, 3)]
-    source = atlas.crop((index % 8 * 504, index // 8 * 768,
-                         (index % 8 + 1) * 504, (index // 8 + 1) * 768))
-    rgba = np.array(source)
-    # At the matte edge or outside the encoded crop, use the uncomposited source RGB to avoid
-    # importing the baked checkerboard or chopping off the end of the staff.
-    inverse = np.array([[scale, 0, x], [0, scale, y]])
-    color = cv2.warpAffine(frame[:, :, :3], inverse, (504, 768),
-                           flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR)
-    inside = cv2.warpAffine(np.full(frame.shape[:2], 255, dtype=np.uint8), inverse, (504, 768),
-                            flags=cv2.WARP_INVERSE_MAP | cv2.INTER_LINEAR)
-    weight = np.clip((rgba[:, :, 3:4].astype(np.float32) - 170) / 70, 0, 1) * (inside[:, :, None] / 255)
-    rgba[:, :, :3] = np.round(color * weight + rgba[:, :, :3] * (1 - weight)).astype(np.uint8)
-    return warp(rgba, HEIGHT / 635, 247.5, 750)
-
-
 def encode_frame(pixels):
     import numpy as np
     from PIL import Image
@@ -124,29 +98,23 @@ def encode_frame(pixels):
     return stream.getvalue()
 
 
-def encode_audio(name, clip, reverse=False):
+def encode_audio(name, clip):
     duration = clip['frames'] / clip['fps']
     # Select the primary mix. Pink idle also contains a duplicate and silent stems.
-    # Pad to picture length before reversing so the return starts at the standing endpoint.
     filters = ['aresample=48000:first_pts=0', 'apad', f'atrim=duration={duration:.9f}']
-    if reverse:
-        filters.append('areverse')
     fade = 0.08 if clip.get('loop') else 0.012
     filters.extend([f'afade=d={fade}', f'afade=t=out:st={duration - fade:.9f}:d={fade}'])
-    return subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(source_path(name, clip)),
+    return subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(source_path(name)),
                                     '-map', '0:a:0', '-vn', '-af', ','.join(filters),
                                     '-c:a', 'libvorbis', '-q:a', '5', '-f', 'ogg', '-'])
 
 
 def render(name, clip, output, idle=None):
     import numpy as np
-    from PIL import Image
 
-    use_atlas = clip.get('alpha_atlas')
     # All 4K camera measurements were made at 1/8 resolution. Decode at half HD, preserving
     # the original alpha and selecting by source index (no fps filter can drop a hit frame).
-    width, height, camera_factor = (480, 854, 1) if use_atlas else (1920, 1080, 4)
-    atlas = Image.open(STANDUP).convert('RGBA') if use_atlas else None
+    width, height, camera_factor = 1920, 1080, 4
     samples = sample_frames(clip)
     frame_times = {}
     for time, index in samples:
@@ -154,8 +122,7 @@ def render(name, clip, output, idle=None):
     duration = clip['frames'] / clip['fps']
     impacts = [round(index / clip['fps'] * 1_000_000) for index in clip.get('impact_frames', [])]
     audio = encode_audio(name, clip)
-    reversed_audio = encode_audio(name, clip, reverse=True) if use_atlas else b''
-    command = ['ffmpeg', '-v', 'error', '-threads', '3', '-i', str(source_path(name, clip)),
+    command = ['ffmpeg', '-v', 'error', '-threads', '3', '-i', str(source_path(name)),
                '-an', '-frames:v', str(clip['frames']), '-filter_threads', '1',
                '-vf', f'scale={width}:{height}:flags=area', '-pix_fmt', 'rgba', '-threads', '1', '-f', 'rawvideo', '-']
     table = []
@@ -163,7 +130,7 @@ def render(name, clip, output, idle=None):
     try:
         with subprocess.Popen(command, stdout=subprocess.PIPE) as decoder, temp.open('wb') as stream:
             stream.write(struct.pack('<4sIIIII', MAGIC, len(samples), round(duration * 1_000_000),
-                                     len(impacts), len(audio), len(reversed_audio)))
+                                     len(impacts), len(audio), 0))
             for impact in impacts:
                 stream.write(struct.pack('<I', impact))
             table_offset = stream.tell()
@@ -176,11 +143,8 @@ def render(name, clip, output, idle=None):
                 if index not in frame_times:
                     continue
                 pixels = np.frombuffer(raw, dtype=np.uint8).reshape(height, width, 4)
-                if use_atlas:
-                    frame = standup_frame(pixels, index, atlas)
-                else:
-                    x, y, reference = smooth_camera(clip['camera'], index)
-                    frame = warp(pixels, HEIGHT / (reference * camera_factor), x * camera_factor, y * camera_factor)
+                x, y, reference = smooth_camera(clip['camera'], index)
+                frame = warp(pixels, HEIGHT / (reference * camera_factor), x * camera_factor, y * camera_factor)
                 if first is None:
                     first = frame
                 for time in frame_times[index]:
@@ -204,7 +168,6 @@ def render(name, clip, output, idle=None):
             if len(table) != len(samples) or any(left[0] >= right[0] for left, right in zip(table, table[1:])):
                 raise ValueError(f'{name}: output timeline is incomplete or out of order')
             stream.write(audio)
-            stream.write(reversed_audio)
             stream.seek(table_offset)
             for row in table:
                 stream.write(struct.pack('<IiiIQ', *row))
@@ -212,9 +175,6 @@ def render(name, clip, output, idle=None):
     except BaseException:
         temp.unlink(missing_ok=True)
         raise
-    finally:
-        if atlas is not None:
-            atlas.close()
     print(f'{name}: {len(table)} frames, {output.stat().st_size / 1048576:.1f} MiB', flush=True)
     return first
 
@@ -226,8 +186,7 @@ def prepare():
     clips = json.loads(RECIPE.read_text(encoding='utf-8-sig'))
     signature = {
         'recipe': digest(RECIPE), 'converter': hashlib.sha256(Path(__file__).read_text(encoding='utf-8').encode()).hexdigest(),
-        'standup_atlas': digest(STANDUP),
-        'sources': {name: digest(source_path(name, clip)) for name, clip in clips.items()},
+        'sources': {name: digest(source_path(name)) for name in clips},
     }
     MASTERS.mkdir(parents=True, exist_ok=True)
     manifest = MASTERS / 'manifest.json'
