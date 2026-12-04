@@ -20,13 +20,13 @@ public sealed class DeniaKnockDoor : DeniaCard
     public DeniaKnockDoor() : base(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "轻叩门扉",
-            Description: "选择：令所有敌人失去{IfUpgraded:show:6|4}点力量，或令单个敌人失去{IfUpgraded:show:8|6}点力量。持续1回合。");
+            Description: "选择：令所有敌人失去{IfUpgraded:show:6|5}点力量，或令单个敌人失去{IfUpgraded:show:8|6}点力量。持续1回合。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         ArgumentNullException.ThrowIfNull(play.Target);
         bool all = await DeniaTargetChoice.ChooseAll<DeniaStrengthSingleChoice, DeniaStrengthAllChoice>(ctx, this);
-        int amount = all ? (IsUpgraded ? 6 : 4) : (IsUpgraded ? 8 : 6);
+        int amount = all ? (IsUpgraded ? 6 : 5) : (IsUpgraded ? 8 : 6);
         var enemies = all
             ? Owner.Creature.CombatState.Enemies.Where(enemy => !enemy.IsDead).ToArray()
             : new[] { play.Target };

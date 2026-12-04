@@ -109,9 +109,18 @@ public sealed class Denia : PlaceholderCharacterModel
         "res://shaders/denia_execution_impact.gdshader",
         "res://shaders/denia_code_glow.gdshader",
         "res://shaders/denia_code_sparkle.gdshader",
+        "res://shaders/denia_code_slash.gdshader",
+        "res://shaders/denia_code_magic_ring.gdshader",
+        "res://shaders/denia_rest_site_firelight.gdshader",
         "res://shaders/denia_dark_hair_flow.gdshader",
+        "res://shaders/denia_abyss_mirror.gdshader",
+        "res://shaders/denia_switch_water.gdshader",
         "res://scenes/code_anim/denia_pink_rig.tscn",
+        "res://scenes/code_anim/denia_rest_site_rig.tscn",
         "res://scenes/code_anim/denia_dark_rig.tscn",
+        "res://scenes/code_anim/denia_form_switch_vfx.tscn",
+        // 火堆静态兜底资源保留
+        "res://images/packed/character_select/denia_rest_site.png",
         // 角色图标
         "res://images/ui/top_panel/character_icon_denia.png",
         "res://scenes/ui/character_icons/denia_icon.tscn",

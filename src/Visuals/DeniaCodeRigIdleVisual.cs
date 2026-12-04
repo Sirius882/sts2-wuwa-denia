@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using Godot;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 
 namespace Denia;
 
@@ -31,9 +33,138 @@ public abstract partial class DeniaCodeRigIdleVisual : DeniaFlowIdleVisual
     private double _blinkHold;
     private bool _pendingDoubleBlink;
 
+    private bool _isLowHealth;
+    private bool _isRelaxed;
+    private bool _isDead;
+    private bool _oneShotActive;
+    private string _activeOneShot = string.Empty;
+
     protected override bool HasCodeRig => true;
     protected override bool UsingCodeRig => _codeRequested && !_rigUnavailable && _rigRoot != null && GodotObject.IsInstanceValid(_rigRoot);
     protected override double CodePlaybackDuration => IdleLoopDuration;
+
+    internal bool IsPlayingHurtAnim => UsingCodeRig && _oneShotActive && _activeOneShot == "hurt"
+        && _animPlayer != null && GodotObject.IsInstanceValid(_animPlayer) && _animPlayer.IsPlaying();
+
+    internal bool IsPlayingIdleAnim => UsingCodeRig && !_isDead && !_oneShotActive;
+
+    private bool HasAnim(string name) => _animPlayer != null && GodotObject.IsInstanceValid(_animPlayer) && _animPlayer.HasAnimation(name);
+
+    private string ResolveRestLoopAnimation()
+    {
+        if (_isRelaxed && HasAnim("relaxed_loop"))
+            return "relaxed_loop";
+        if (_isLowHealth && HasAnim("low_health_loop"))
+            return "low_health_loop";
+        return "idle_loop";
+    }
+
+    private static float GetActionSpeedScale(bool isDeath = false)
+    {
+        try
+        {
+            if (SaveManager.Instance?.PrefsSave?.FastMode == FastModeType.Fast)
+                return isDeath ? 1.55f : 2.6f;
+        }
+        catch { }
+        return 1f;
+    }
+
+    private void ClearExpressionOverlays()
+    {
+        SetEyesClosed(false);
+        if (_rigRoot == null || !GodotObject.IsInstanceValid(_rigRoot))
+            return;
+        foreach (var nodeName in new[] { "VisualLayers/eyes_hurt", "VisualLayers/eyes_low", "VisualLayers/eyes_focus" })
+        {
+            if (_rigRoot.GetNodeOrNull<Node2D>(nodeName) is { } n && GodotObject.IsInstanceValid(n))
+                n.Visible = false;
+        }
+    }
+
+    internal void SetLowHealth(bool low)
+    {
+        if (_isLowHealth == low)
+            return;
+        _isLowHealth = low;
+        if (!UsingCodeRig || _isDead || _oneShotActive || _animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer))
+            return;
+        string target = ResolveRestLoopAnimation();
+        if (_animPlayer.CurrentAnimation != target || !_animPlayer.IsPlaying())
+        {
+            _animPlayer.SpeedScale = 1f;
+            _animPlayer.Play(target, 0.28);
+            ResetBlinkState();
+        }
+    }
+
+    internal void SetRelaxed(bool relaxed)
+    {
+        if (_isRelaxed == relaxed)
+            return;
+        _isRelaxed = relaxed;
+        if (!UsingCodeRig || _isDead || _oneShotActive || _animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer))
+            return;
+        string target = ResolveRestLoopAnimation();
+        if (_animPlayer.CurrentAnimation != target || !_animPlayer.IsPlaying())
+        {
+            _animPlayer.SpeedScale = 1f;
+            _animPlayer.Play(target, 0.28);
+            ResetBlinkState();
+        }
+    }
+
+    internal void PlayOneShotTrigger(string animName)
+    {
+        if (!UsingCodeRig || _isDead)
+            return;
+        EnsureCodeRigLoaded();
+        if (_animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer) || !HasAnim(animName))
+            return;
+
+        bool wasSame = _animPlayer.CurrentAnimation == animName && _animPlayer.IsPlaying();
+        _oneShotActive = true;
+        _activeOneShot = animName;
+        SetEyesClosed(false);
+        _animPlayer.SpeedScale = GetActionSpeedScale(isDeath: false);
+        double blend = animName == "hurt" ? 0.06 : 0.10;
+        _animPlayer.Play(animName, wasSame ? 0.0 : blend);
+        if (wasSame)
+        {
+            _animPlayer.Seek(0.0, true);
+            _animPlayer.Advance(0.0);
+        }
+    }
+
+    internal void PlayDeathAnim()
+    {
+        if (!UsingCodeRig)
+            return;
+        EnsureCodeRigLoaded();
+        _isDead = true;
+        _oneShotActive = false;
+        _activeOneShot = string.Empty;
+        if (_animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer) || !HasAnim("die"))
+            return;
+
+        ClearExpressionOverlays();
+        _animPlayer.SpeedScale = GetActionSpeedScale(isDeath: true);
+        _animPlayer.Play("die", 0.12);
+    }
+
+    internal void ReviveToIdle()
+    {
+        _isDead = false;
+        _oneShotActive = false;
+        _activeOneShot = string.Empty;
+        _isRelaxed = false;
+        if (!UsingCodeRig || _animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer))
+            return;
+        ClearExpressionOverlays();
+        ResetBlinkState();
+        _animPlayer.SpeedScale = 1f;
+        _animPlayer.Play(ResolveRestLoopAnimation(), 0.25);
+    }
 
     protected override void SetCodePlayback(bool enable)
     {
@@ -52,11 +183,23 @@ public abstract partial class DeniaCodeRigIdleVisual : DeniaFlowIdleVisual
 
         _rigRoot.Visible = true;
         UpdateCodeFacing(Flip);
+        if (_isDead && HasAnim("die"))
+        {
+            _animPlayer!.Play("die", 0.0);
+            _animPlayer.Seek(_animPlayer.GetAnimation("die").Length, true);
+            _animPlayer.Pause();
+            return;
+        }
+
         ResetBlinkState();
         if (_animPlayer != null && GodotObject.IsInstanceValid(_animPlayer))
         {
-            if (_animPlayer.CurrentAnimation != "idle_loop" || !_animPlayer.IsPlaying())
-                _animPlayer.Play("idle_loop");
+            string rest = ResolveRestLoopAnimation();
+            if (_animPlayer.CurrentAnimation != rest || !_animPlayer.IsPlaying())
+            {
+                _animPlayer.SpeedScale = 1f;
+                _animPlayer.Play(rest);
+            }
         }
     }
 
@@ -143,8 +286,26 @@ public abstract partial class DeniaCodeRigIdleVisual : DeniaFlowIdleVisual
     {
         if (_animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer))
             return;
-        if (_animPlayer.CurrentAnimation != "idle_loop")
-            _animPlayer.Play("idle_loop");
+        if (_previewOverrideAnim != null && HasAnim(_previewOverrideAnim))
+        {
+            if (_animPlayer.CurrentAnimation != _previewOverrideAnim)
+                _animPlayer.Play(_previewOverrideAnim, 0.0);
+            double pdur = Math.Max(0.01, _animPlayer.CurrentAnimationLength);
+            double pt = _previewOverrideAnim.EndsWith("_loop", StringComparison.Ordinal)
+                ? ((seconds % pdur) + pdur) % pdur
+                : Math.Clamp(seconds, 0.0, pdur);
+            _animPlayer.Seek(pt, true);
+            _animPlayer.Advance(0.0);
+            _fxClock = seconds;
+            ApplyGlowPulse();
+            return;
+        }
+        if (!_oneShotActive && !_isDead)
+        {
+            string rest = ResolveRestLoopAnimation();
+            if (_animPlayer.CurrentAnimation != rest)
+                _animPlayer.Play(rest);
+        }
         double target = seconds % IdleLoopDuration;
         if (!_animPlayer.IsPlaying() || Math.Abs(_animPlayer.CurrentAnimationPosition - target) > 0.05)
             _animPlayer.Seek(target, true);
@@ -152,17 +313,64 @@ public abstract partial class DeniaCodeRigIdleVisual : DeniaFlowIdleVisual
         ApplyGlowPulse();
     }
 
+    private string? _previewOverrideAnim;
+
+    internal double ConfigurePreviewAnimation(string animName)
+    {
+        EnsureCodeRigLoaded();
+        _codeRequested = true;
+        if (_rigRoot != null && GodotObject.IsInstanceValid(_rigRoot))
+            _rigRoot.Visible = true;
+        if (_animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer) || !HasAnim(animName))
+            return IdleLoopDuration;
+        _previewOverrideAnim = animName;
+        ClearExpressionOverlays();
+        _animPlayer.Play(animName, 0.0);
+        _animPlayer.Seek(0.0, true);
+        _animPlayer.Advance(0.0);
+        _animPlayer.Pause();
+        return Math.Max(0.25, _animPlayer.GetAnimation(animName).Length);
+    }
+
     internal override void TickCodeRig(double delta)
     {
         if (!UsingCodeRig || delta <= 0)
             return;
 
-        if (_animPlayer != null && GodotObject.IsInstanceValid(_animPlayer) && !_animPlayer.IsPlaying())
-            _animPlayer.Play("idle_loop");
-
         _fxClock += delta;
-        TickBlink(delta);
         ApplyGlowPulse();
+
+        if (_animPlayer == null || !GodotObject.IsInstanceValid(_animPlayer))
+            return;
+
+        if (_previewOverrideAnim != null)
+            return;
+
+        if (_isDead)
+            return;
+
+        if (_oneShotActive)
+        {
+            if (!_animPlayer.IsPlaying())
+            {
+                _oneShotActive = false;
+                _activeOneShot = string.Empty;
+                _animPlayer.SpeedScale = 1f;
+                ClearExpressionOverlays();
+                ResetBlinkState();
+                _animPlayer.Play(ResolveRestLoopAnimation(), 0.22);
+            }
+            return;
+        }
+
+        string rest = ResolveRestLoopAnimation();
+        if (_animPlayer.CurrentAnimation != rest || !_animPlayer.IsPlaying())
+        {
+            _animPlayer.SpeedScale = 1f;
+            _animPlayer.Play(rest, 0.25);
+        }
+
+        TickBlink(delta);
     }
 
     private void ResetBlinkState()
@@ -209,6 +417,12 @@ public abstract partial class DeniaCodeRigIdleVisual : DeniaFlowIdleVisual
             _eyesOpen.Visible = !closed;
         if (_eyesClosed != null && GodotObject.IsInstanceValid(_eyesClosed))
             _eyesClosed.Visible = closed;
+        if (_rigRoot != null && GodotObject.IsInstanceValid(_rigRoot)
+            && _rigRoot.GetNodeOrNull<Node2D>("VisualLayers/eyes_low") is { } eyesLow
+            && GodotObject.IsInstanceValid(eyesLow))
+        {
+            eyesLow.Visible = !closed && _isLowHealth && !_isDead && !_oneShotActive && _previewOverrideAnim == null;
+        }
     }
 
     private void ApplyGlowPulse()

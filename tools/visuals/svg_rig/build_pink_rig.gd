@@ -276,12 +276,12 @@ void fragment() {
 	rt_glow.remote_path = rt_glow.get_path_to(orb_bloom_pivot)
 
 	var spark_specs := [
-		{"name": "SparkOrb1", "pos": Vector2(246, -1012), "scale": 0.98, "tint": Color(1.0, 0.86, 1.0, 0.95), "dy": -20.0, "dx": 8.0},
-		{"name": "SparkOrb2", "pos": Vector2(362, -910), "scale": 0.72, "tint": Color(0.75, 0.96, 1.0, 0.88), "dy": -18.0, "dx": -6.0},
-		{"name": "SparkOrb3", "pos": Vector2(304, -1086), "scale": 0.78, "tint": Color(1.0, 0.94, 0.82, 0.86), "dy": -18.0, "dx": 6.0},
-		{"name": "SparkHand1", "pos": Vector2(268, -718), "scale": 0.76, "tint": Color(1.0, 0.90, 1.0, 0.90), "dy": -20.0, "dx": 8.0},
-		{"name": "SparkHem1", "pos": Vector2(-210, -320), "scale": 0.78, "tint": Color(0.84, 0.92, 1.0, 0.84), "dy": -24.0, "dx": -8.0},
-		{"name": "SparkHem2", "pos": Vector2(185, -340), "scale": 0.66, "tint": Color(1.0, 0.88, 0.96, 0.80), "dy": -22.0, "dx": 8.0},
+		{"name": "SparkOrb1", "pos": Vector2(246, -1004), "scale": 0.92, "tint": Color(1.0, 0.86, 1.0, 0.92), "dy": -14.0, "dx": 6.0},
+		{"name": "SparkOrb2", "pos": Vector2(360, -914), "scale": 0.70, "tint": Color(0.75, 0.96, 1.0, 0.85), "dy": -14.0, "dx": -5.0},
+		{"name": "SparkOrb3", "pos": Vector2(296, -1026), "scale": 0.72, "tint": Color(1.0, 0.94, 0.82, 0.82), "dy": -12.0, "dx": 5.0},
+		{"name": "SparkHand1", "pos": Vector2(268, -718), "scale": 0.74, "tint": Color(1.0, 0.90, 1.0, 0.88), "dy": -16.0, "dx": 6.0},
+		{"name": "SparkHem1", "pos": Vector2(-210, -320), "scale": 0.76, "tint": Color(0.84, 0.92, 1.0, 0.82), "dy": -18.0, "dx": -6.0},
+		{"name": "SparkHem2", "pos": Vector2(185, -340), "scale": 0.64, "tint": Color(1.0, 0.88, 0.96, 0.78), "dy": -16.0, "dx": 6.0},
 	]
 	for sp in spark_specs:
 		var node := Sprite2D.new()
@@ -295,9 +295,9 @@ void fragment() {
 		layer_texmap["AmbientVFX/" + sp["name"]] = textures["vfx_spark_star"]["res"]
 
 	var bubble_specs := [
-		{"name": "Bubble1", "pos": Vector2(215, -595), "scale": 0.74, "tint": Color(1.0, 0.95, 1.0, 0.82), "dy": -34.0, "dx": 10.0},
-		{"name": "Bubble2", "pos": Vector2(-195, -420), "scale": 0.62, "tint": Color(0.90, 0.98, 1.0, 0.76), "dy": -36.0, "dx": -8.0},
-		{"name": "Bubble3", "pos": Vector2(368, -985), "scale": 0.80, "tint": Color(1.0, 0.92, 1.0, 0.74), "dy": -32.0, "dx": 8.0},
+		{"name": "Bubble1", "pos": Vector2(215, -595), "scale": 0.70, "tint": Color(1.0, 0.95, 1.0, 0.78), "dy": -24.0, "dx": 8.0},
+		{"name": "Bubble2", "pos": Vector2(-195, -420), "scale": 0.60, "tint": Color(0.90, 0.98, 1.0, 0.72), "dy": -26.0, "dx": -6.0},
+		{"name": "Bubble3", "pos": Vector2(352, -960), "scale": 0.74, "tint": Color(1.0, 0.92, 1.0, 0.70), "dy": -22.0, "dx": 6.0},
 		{"name": "Bubble4", "pos": Vector2(198, -425), "scale": 0.68, "tint": Color(0.92, 0.96, 1.0, 0.70), "dy": -30.0, "dx": 8.0},
 	]
 	for bp in bubble_specs:
@@ -332,96 +332,96 @@ void fragment() {
 	var t_breath := [0.0, 0.85, 1.75, 2.85, 4.0]
 	var hip_rest: Vector2 = (bone_nodes["Hip"] as Bone2D).position
 	add_track.call("Skeleton2D/Root/Hip:position", [
-		hip_rest, hip_rest + Vector2(0.4, -1.4), hip_rest + Vector2(1.0, -2.8), hip_rest + Vector2(0.2, -0.9), hip_rest
+		hip_rest, hip_rest + Vector2(0.15, -0.45), hip_rest + Vector2(0.30, -0.85), hip_rest + Vector2(0.10, -0.30), hip_rest
 	], t_breath)
 	add_track.call("Skeleton2D/Root/Hip:rotation", [
-		deg_to_rad(0.0), deg_to_rad(0.20), deg_to_rad(0.38), deg_to_rad(0.10), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(0.05), deg_to_rad(0.09), deg_to_rad(0.03), deg_to_rad(0.0)
 	], t_breath)
 
 	add_track.call("Skeleton2D/Root/Hip/Spine:rotation", [
-		deg_to_rad(0.0), deg_to_rad(-0.42), deg_to_rad(-0.85), deg_to_rad(-0.22), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(-0.12), deg_to_rad(-0.24), deg_to_rad(-0.06), deg_to_rad(0.0)
 	], t_breath)
 
 	var chest_rest: Vector2 = (bone_nodes["Chest"] as Bone2D).position
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest:position", [
-		chest_rest, chest_rest + Vector2(0, -1.7), chest_rest + Vector2(0, -3.4), chest_rest + Vector2(0, -1.0), chest_rest
+		chest_rest, chest_rest + Vector2(0, -0.60), chest_rest + Vector2(0, -1.15), chest_rest + Vector2(0, -0.35), chest_rest
 	], t_breath)
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest:rotation", [
-		deg_to_rad(0.0), deg_to_rad(-0.55), deg_to_rad(-1.05), deg_to_rad(-0.32), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(-0.16), deg_to_rad(-0.30), deg_to_rad(-0.10), deg_to_rad(0.0)
 	], t_breath)
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ChestBreathing:scale", [
-		Vector2(1.0, 1.0), Vector2(1.010, 1.008), Vector2(1.018, 1.014), Vector2(1.006, 1.004), Vector2(1.0, 1.0)
+		Vector2(1.0, 1.0), Vector2(1.004, 1.003), Vector2(1.008, 1.006), Vector2(1.003, 1.002), Vector2(1.0, 1.0)
 	], t_breath)
 
 	# Head remains strictly 1.0x unscaled with serene languid poise tilt
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head:rotation", [
-		deg_to_rad(0.35), deg_to_rad(1.05), deg_to_rad(1.45), deg_to_rad(0.15), deg_to_rad(0.35)
+		deg_to_rad(0.12), deg_to_rad(0.35), deg_to_rad(0.48), deg_to_rad(0.06), deg_to_rad(0.12)
 	], [0.0, 0.95, 1.9, 3.05, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head/Ahoge:rotation", [
-		deg_to_rad(-1.4), deg_to_rad(2.2), deg_to_rad(3.6), deg_to_rad(0.0), deg_to_rad(-1.4)
+		deg_to_rad(-0.6), deg_to_rad(1.0), deg_to_rad(1.6), deg_to_rad(0.0), deg_to_rad(-0.6)
 	], [0.0, 1.1, 2.1, 3.2, 4.0])
 
 	# Soft relaxed arms & physically held Crescent Staff pivoting smoothly in HandL grip
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderR/ArmR:rotation", [
-		deg_to_rad(0.0), deg_to_rad(0.75), deg_to_rad(1.45), deg_to_rad(0.45), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(0.45), deg_to_rad(0.85), deg_to_rad(0.28), deg_to_rad(0.0)
 	], t_breath)
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderL/ArmL:rotation", [
-		deg_to_rad(0.0), deg_to_rad(-0.55), deg_to_rad(-1.05), deg_to_rad(-0.35), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(-0.32), deg_to_rad(-0.62), deg_to_rad(-0.20), deg_to_rad(0.0)
 	], t_breath)
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderL/ArmL/HandL:rotation", [
-		deg_to_rad(0.0), deg_to_rad(0.35), deg_to_rad(0.65), deg_to_rad(0.20), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(0.22), deg_to_rad(0.42), deg_to_rad(0.12), deg_to_rad(0.0)
 	], t_breath)
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderL/ArmL/HandL/StaffRoot:rotation", [
-		deg_to_rad(0.0), deg_to_rad(0.55), deg_to_rad(0.95), deg_to_rad(0.30), deg_to_rad(0.0)
+		deg_to_rad(0.0), deg_to_rad(0.30), deg_to_rad(0.55), deg_to_rad(0.18), deg_to_rad(0.0)
 	], t_breath)
 
 	var orb_rest: Vector2 = (bone_nodes["StaffOrbFloat"] as Bone2D).position
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderL/ArmL/HandL/StaffRoot/StaffOrbFloat:position", [
 		orb_rest,
-		orb_rest + Vector2(1.4, -2.8),
-		orb_rest + Vector2(0.0, -4.6),
-		orb_rest + Vector2(-1.4, -2.0),
+		orb_rest + Vector2(0.8, -1.6),
+		orb_rest + Vector2(0.0, -2.6),
+		orb_rest + Vector2(-0.8, -1.1),
 		orb_rest
 	], [0.0, 1.0, 2.0, 3.0, 4.0])
 	add_track.call("AmbientVFX/StaffOrbBloom/Sprite:scale", [
-		Vector2(0.84, 0.84), Vector2(0.95, 0.95), Vector2(0.89, 0.89), Vector2(0.99, 0.99), Vector2(0.84, 0.84)
+		Vector2(0.86, 0.86), Vector2(0.94, 0.94), Vector2(0.89, 0.89), Vector2(0.96, 0.96), Vector2(0.86, 0.86)
 	], [0.0, 1.0, 2.0, 3.0, 4.0])
 
 	# Dual L/R phase-lagged wave on hair cascade, swallowtails & staff ribbons
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head/HairBack1:rotation", [
-		deg_to_rad(-0.9), deg_to_rad(0.8), deg_to_rad(1.7), deg_to_rad(0.2), deg_to_rad(-0.9)
+		deg_to_rad(-0.45), deg_to_rad(0.42), deg_to_rad(0.88), deg_to_rad(0.12), deg_to_rad(-0.45)
 	], [0.0, 1.0, 1.9, 3.0, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head/HairBack1/HairBack2:rotation", [
-		deg_to_rad(-1.6), deg_to_rad(-0.3), deg_to_rad(2.1), deg_to_rad(1.1), deg_to_rad(-1.6)
+		deg_to_rad(-0.80), deg_to_rad(-0.15), deg_to_rad(1.05), deg_to_rad(0.55), deg_to_rad(-0.80)
 	], [0.0, 1.1, 2.1, 3.1, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head/HairBack1/HairBack2/HairBack3:rotation", [
-		deg_to_rad(-2.2), deg_to_rad(-0.7), deg_to_rad(2.4), deg_to_rad(1.6), deg_to_rad(-2.2)
+		deg_to_rad(-1.10), deg_to_rad(-0.35), deg_to_rad(1.20), deg_to_rad(0.80), deg_to_rad(-1.10)
 	], [0.0, 1.2, 2.3, 3.3, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head/HairBackR1:rotation", [
-		deg_to_rad(0.8), deg_to_rad(-0.7), deg_to_rad(-1.5), deg_to_rad(-0.2), deg_to_rad(0.8)
+		deg_to_rad(0.42), deg_to_rad(-0.36), deg_to_rad(-0.78), deg_to_rad(-0.12), deg_to_rad(0.42)
 	], [0.0, 1.05, 2.0, 3.05, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/Neck/Head/HairBackR1/HairBackR2:rotation", [
-		deg_to_rad(1.5), deg_to_rad(0.2), deg_to_rad(-2.0), deg_to_rad(-1.0), deg_to_rad(1.5)
+		deg_to_rad(0.75), deg_to_rad(0.10), deg_to_rad(-1.00), deg_to_rad(-0.50), deg_to_rad(0.75)
 	], [0.0, 1.15, 2.2, 3.2, 4.0])
 
 	add_track.call("Skeleton2D/Root/Hip/CapeBackR1:rotation", [
-		deg_to_rad(-1.2), deg_to_rad(1.0), deg_to_rad(2.1), deg_to_rad(0.3), deg_to_rad(-1.2)
+		deg_to_rad(-0.60), deg_to_rad(0.50), deg_to_rad(1.05), deg_to_rad(0.15), deg_to_rad(-0.60)
 	], [0.0, 1.0, 2.0, 3.0, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/CapeBackR1/CapeBackR2:rotation", [
-		deg_to_rad(-2.0), deg_to_rad(-0.2), deg_to_rad(2.5), deg_to_rad(1.4), deg_to_rad(-2.0)
+		deg_to_rad(-1.00), deg_to_rad(-0.10), deg_to_rad(1.25), deg_to_rad(0.70), deg_to_rad(-1.00)
 	], [0.0, 1.15, 2.2, 3.25, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/CapeBackL1:rotation", [
-		deg_to_rad(-1.0), deg_to_rad(0.9), deg_to_rad(1.9), deg_to_rad(0.2), deg_to_rad(-1.0)
+		deg_to_rad(-0.50), deg_to_rad(0.45), deg_to_rad(0.95), deg_to_rad(0.10), deg_to_rad(-0.50)
 	], [0.0, 1.05, 2.05, 3.05, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/CapeBackL1/CapeBackL2:rotation", [
-		deg_to_rad(-1.8), deg_to_rad(-0.2), deg_to_rad(2.2), deg_to_rad(1.3), deg_to_rad(-1.8)
+		deg_to_rad(-0.90), deg_to_rad(-0.10), deg_to_rad(1.10), deg_to_rad(0.65), deg_to_rad(-0.90)
 	], [0.0, 1.2, 2.25, 3.3, 4.0])
 
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderL/ArmL/HandL/StaffRoot/StaffRibbon1:rotation", [
-		deg_to_rad(-1.1), deg_to_rad(1.3), deg_to_rad(2.5), deg_to_rad(0.7), deg_to_rad(-1.1)
+		deg_to_rad(-0.55), deg_to_rad(0.65), deg_to_rad(1.25), deg_to_rad(0.35), deg_to_rad(-0.55)
 	], [0.0, 1.0, 2.0, 3.0, 4.0])
 	add_track.call("Skeleton2D/Root/Hip/Spine/Chest/ShoulderL/ArmL/HandL/StaffRoot/StaffRibbon1/StaffRibbon2:rotation", [
-		deg_to_rad(-2.4), deg_to_rad(-0.2), deg_to_rad(2.8), deg_to_rad(1.3), deg_to_rad(-2.4)
+		deg_to_rad(-1.20), deg_to_rad(-0.10), deg_to_rad(1.40), deg_to_rad(0.65), deg_to_rad(-1.20)
 	], [0.0, 1.2, 2.2, 3.25, 4.0])
 
 	for sp in spark_specs:

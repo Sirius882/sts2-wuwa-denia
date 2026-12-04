@@ -32,14 +32,14 @@ public sealed class DeniaWorthlessIndividual : DeniaCard, IResonanceBreakCard
         : base(2, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "“没有价值的个体”",
-            Description: "给任意{IfUpgraded:show:3|1}张手牌附加[color=#9A6A18]集谐响应[/color]。无条件[color=#9A6A18]谐度破坏[/color]。\n虚质强化：附加2层[color=#9A6A18]易伤[/color]。");
+            Description: "给任意{IfUpgraded:show:6|3}张手牌附加[color=#9A6A18]集谐响应[/color]。无条件[color=#9A6A18]谐度破坏[/color]。\n虚质强化：附加2层[color=#9A6A18]易伤[/color]。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         ArgumentNullException.ThrowIfNull(play.Target);
 
         // 先选牌附加集谐响应，再触发谐度破坏（策划要求顺序调整）。
-        int count = IsUpgraded ? 3 : 1;
+        int count = IsUpgraded ? 6 : 3;
         var eligible = PileType.Hand.GetPile(Owner).Cards
             .Where(card => card != this && !card.Keywords.Contains(TuneStrainKeywords.TuneStrainResponse))
             .ToList();

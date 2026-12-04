@@ -21,7 +21,7 @@ public sealed class DeniaFernAlgaeCake : DeniaCard
         ? DeniaResourceState.GetDarkCore(owner!.Creature) : 0;
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        new[] { new DamageVar(7m, ValueProp.Move) };
+        new[] { new DamageVar(5m, ValueProp.Move) };
 
     public override string PortraitPath =>
         "res://images/packed/card_portraits/denia/card_face_fern_algae_cake.png";
@@ -30,7 +30,7 @@ public sealed class DeniaFernAlgaeCake : DeniaCard
         : base(0, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "蕨团蒲藻饼",
-            Description: "对全体敌人造成7×{IfUpgraded:show:(x+1)|x}点伤害。\n黯核强化：再造成9y点伤害，与主效果合并结算一次。");
+            Description: "对全体敌人造成5×{IfUpgraded:show:(x+1)|x}点伤害。\n黯核强化：再造成9y点伤害，与主效果合并结算一次。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {

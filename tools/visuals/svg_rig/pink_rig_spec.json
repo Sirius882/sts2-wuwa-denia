@@ -483,6 +483,27 @@
       "visible": false
     },
     {
+      "id": "eyes_focus",
+      "bone": "Head",
+      "kind": "sprite",
+      "part": "eyes_focus",
+      "visible": false
+    },
+    {
+      "id": "eyes_low",
+      "bone": "Head",
+      "kind": "sprite",
+      "part": "eyes_low",
+      "visible": false
+    },
+    {
+      "id": "eyes_hurt",
+      "bone": "Head",
+      "kind": "sprite",
+      "part": "eyes_hurt",
+      "visible": false
+    },
+    {
       "id": "ahoge",
       "bone": "Ahoge",
       "kind": "sprite",
@@ -754,6 +775,76 @@
       "size": [
         112,
         112
+      ]
+    },
+    "eyes_hurt": {
+      "id": "eyes_hurt",
+      "png": "res://images/code_anim/denia_pink/eyes_hurt.png",
+      "bbox": [
+        -41.0,
+        -997.0,
+        113.0,
+        72.0
+      ],
+      "size": [
+        226,
+        144
+      ]
+    },
+    "eyes_low": {
+      "id": "eyes_low",
+      "png": "res://images/code_anim/denia_pink/eyes_low.png",
+      "bbox": [
+        -35.0,
+        -1004.0,
+        104.0,
+        79.0
+      ],
+      "size": [
+        208,
+        158
+      ]
+    },
+    "eyes_focus": {
+      "id": "eyes_focus",
+      "png": "res://images/code_anim/denia_pink/eyes_focus.png",
+      "bbox": [
+        -35.0,
+        -999.0,
+        103.0,
+        33.0
+      ],
+      "size": [
+        206,
+        66
+      ]
+    },
+    "vfx_attack_slash": {
+      "id": "vfx_attack_slash",
+      "png": "res://images/code_anim/denia_pink/vfx_attack_slash.png",
+      "bbox": [
+        -160.0,
+        -160.0,
+        320.0,
+        320.0
+      ],
+      "size": [
+        640,
+        640
+      ]
+    },
+    "vfx_cast_ring": {
+      "id": "vfx_cast_ring",
+      "png": "res://images/code_anim/denia_pink/vfx_cast_ring.png",
+      "bbox": [
+        -140.0,
+        -140.0,
+        280.0,
+        280.0
+      ],
+      "size": [
+        640,
+        640
       ]
     }
   }

@@ -13,7 +13,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Denia;
 
-/// <summary>寒地星苔团 — Rare Attack, X cost, single enemy. VM强化: 3*(y-2)/2 damage, consuming all VM at y>=3.</summary>
+/// <summary>寒地星苔团 — Rare Attack, X cost, single enemy. VM强化: y damage, consuming all VM at y>=1.</summary>
 [Pool(typeof(DeniaCardPool))]
 public sealed class DeniaFrozenStarMossCake : DeniaCard
 {
@@ -29,7 +29,7 @@ public sealed class DeniaFrozenStarMossCake : DeniaCard
         {
             if (!TryGetOwner(out var owner)) return 0;
             int virtualMatter = DeniaResourceState.GetVirtualMatter(owner!.Creature);
-            return virtualMatter >= 3 ? virtualMatter : 0;
+            return virtualMatter > 0 ? virtualMatter : 0;
         }
     }
 
@@ -37,7 +37,7 @@ public sealed class DeniaFrozenStarMossCake : DeniaCard
         : base(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "寒地星苔团",
-            Description: "附加x点集谐·偏移，无条件谐度破坏x次{IfUpgraded:show:。|，然后失去x点能量。}\n虚质强化：再造成3×(y-2)/2点伤害。");
+            Description: "附加x点集谐·偏移，无条件谐度破坏x次，然后失去{IfUpgraded:show:x/2（向下取整）|x}点能量。\n虚质强化（消耗所有剩余虚质）：再造成y点伤害。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -48,10 +48,11 @@ public sealed class DeniaFrozenStarMossCake : DeniaCard
         await TuneStrainState.TryAddBias(play.Target, x, Owner.Creature, this);
         for (int i = 0; i < x && !play.Target.IsDead; i++)
             await AemeathMechanicsApi.TriggerUnconditionalResonanceBreak(play.Target, Owner.Creature, this);
-        if (!IsUpgraded)
-            await PlayerCmd.LoseEnergy(x, Owner);
-        if (enhanced && !play.Target.IsDead)
-            await DamageCmd.Attack(3m * (vmBefore - 2) / 2m)
+        int energyLoss = IsUpgraded ? x / 2 : x;
+        if (energyLoss > 0)
+            await PlayerCmd.LoseEnergy(energyLoss, Owner);
+        if (enhanced && vmBefore > 0 && !play.Target.IsDead)
+            await DamageCmd.Attack(vmBefore)
                 .FromCard(this, play).Targeting(play.Target).Execute(ctx);
     }
 

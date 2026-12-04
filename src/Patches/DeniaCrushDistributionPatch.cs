@@ -45,8 +45,7 @@ public static class DeniaCrushDistributionPatch
         public int Priority => 0;
 
         public bool ShouldTakeOver(AemeathAutoBurstDamageDistributionContext context) =>
-            ResolveOwner(context)?.GetPower<DeniaCrushPower>() != null
-            || ResolveOwner(context)?.GetPower<DeniaInspectionReportPower>() != null;
+            ResolveOwner(context)?.GetPower<DeniaCrushPower>() != null;
 
         public async Task ApplyDistribution(AemeathAutoBurstDamageDistributionContext context)
         {

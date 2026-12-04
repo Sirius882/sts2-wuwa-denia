@@ -38,6 +38,7 @@ public sealed class DeniaFirstAndLastGift : DeniaCard
     protected override void OnUpgrade()
     {
         AddKeyword(CardKeyword.Innate);
+        EnergyCost.UpgradeBy(-1);
     }
 }
 public sealed class DeniaFirstAndLastGiftPower : CustomPowerModel

@@ -23,7 +23,7 @@ public sealed class DeniaFakedIllnessTwoDays : DeniaCard
         : base(1, CardType.Skill, CardRarity.Basic, TargetType.Self) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "多“装”了两天病",
-            Description: "只在[color=#9A6A18]黑色形态[/color]下有效。\n给随机敌人附加3点[color=#9A6A18]聚爆[/color]，切换到[color=#9A6A18]粉色形态[/color]。{IfUpgraded:show:获得1黯核。|}\n虚质强化：额外附加3点[color=#9A6A18]聚爆[/color]。");
+            Description: "只在[color=#9A6A18]黑色形态[/color]下有效。\n给随机敌人附加3点[color=#9A6A18]聚爆[/color]，切换到[color=#9A6A18]粉色形态[/color]{IfUpgraded:show:，抽1张牌|}。\n虚质强化：额外附加3点[color=#9A6A18]聚爆[/color]。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -42,9 +42,9 @@ public sealed class DeniaFakedIllnessTwoDays : DeniaCard
 
         await DeniaFormHelper.SwitchToPink(Owner.Creature, Owner.Creature, this);
 
-        // 升级后获得1黯核
+        // 升级后抽1张牌
         if (IsUpgraded)
-            await DeniaResourceState.GainDarkCore(Owner.Creature, 1, Owner.Creature, this);
+            await CardPileCmd.Draw(ctx, 1, Owner);
     }
 
     protected override void OnUpgrade() { }

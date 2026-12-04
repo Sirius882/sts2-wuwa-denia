@@ -32,7 +32,7 @@ public sealed class DeniaPommelStrike : DeniaCard
         : base(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "剑柄打击",
-            Description: "造成{Damage:diff()}点伤害。{IfUpgraded:show:附加1集谐·偏移，无条件谐度破坏。|若此牌打出前目标已有集谐·偏移，再附加1集谐·偏移。}\n虚质强化：最后再造成10点伤害一次。");
+            Description: "造成{Damage:diff()}点伤害。{IfUpgraded:show:附加1集谐·偏移，并将1张0费的最初的谎言置入手牌。|若此牌打出前目标已有集谐·偏移，再附加1集谐·偏移。}\n虚质强化：最后再造成10点伤害一次。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -48,10 +48,13 @@ public sealed class DeniaPommelStrike : DeniaCard
             .Execute(ctx);
 
         if (IsUpgraded || hadBias)
-        {
             await TuneStrainState.TryAddBias(play.Target, 1, Owner.Creature, this);
-            if (IsUpgraded)
-                await AemeathMechanicsApi.TriggerUnconditionalResonanceBreak(play.Target, Owner.Creature, this);
+
+        if (IsUpgraded && Owner.Creature.CombatState is { } combatState)
+        {
+            var firstLie = combatState.CreateCard<DeniaFirstLie>(Owner);
+            firstLie.EnergyCost.SetThisCombat(0, reduceOnly: true);
+            await CardPileCmd.AddGeneratedCardToCombat(firstLie, PileType.Hand, Owner);
         }
 
         if (vmEnhanced)
@@ -66,6 +69,6 @@ public sealed class DeniaPommelStrike : DeniaCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Damage.UpgradeValueBy(-6m);
+        DynamicVars.Damage.UpgradeValueBy(-4m);
     }
 }
