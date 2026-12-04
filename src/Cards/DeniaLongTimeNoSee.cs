@@ -20,13 +20,13 @@ public sealed class DeniaLongTimeNoSee : DeniaCard
     public DeniaLongTimeNoSee() : base(0, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy) { }
 
     public override System.Collections.Generic.List<(string, string)>? Localization => new CardLoc(Title: "久疏问候",
-            Description: "选择：给予目标{IfUpgraded:show:5|3}层虚弱，或给予所有敌人{IfUpgraded:show:3|2}层虚弱。\n黯核强化：若本次进入黑色形态后打出的是“直视我”，获得等于所给予的虚弱层数总和的力量。若是“怜悯我”，获得等量蔽星。若是通过“请您不要···宽恕我”进入黑色形态，则都获得。这些buff在切换回粉色形态时清除。");
+            Description: "选择：给予目标{IfUpgraded:show:3|2}层虚弱，或给予所有敌人{IfUpgraded:show:2|1}层虚弱。\n黯核强化：若本次进入黑色形态后打出的是“直视我”，获得等于所给予的虚弱层数总和的力量。若是“怜悯我”，获得等量蔽星。若是通过“请您不要···宽恕我”进入黑色形态，则都获得。这些buff在切换回粉色形态时清除。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         ArgumentNullException.ThrowIfNull(play.Target);
         bool all = await DeniaTargetChoice.ChooseAll<DeniaWeakSingleChoice, DeniaWeakAllChoice>(ctx, this);
-        int w = all ? (IsUpgraded ? 3 : 2) : (IsUpgraded ? 5 : 3);
+        int w = all ? (IsUpgraded ? 2 : 1) : (IsUpgraded ? 3 : 2);
         var enemies = all
             ? Owner.Creature.CombatState.Enemies.Where(enemy => !enemy.IsDead).ToArray()
             : new[] { play.Target };

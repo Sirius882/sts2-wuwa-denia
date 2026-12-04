@@ -33,14 +33,14 @@ public sealed class DeniaWeakSingleChoice : DeniaTargetChoice
 {
     public override string PortraitPath => "res://images/packed/card_portraits/denia/card_face_long_time_no_see.png";
     public override List<(string, string)>? Localization => new CardLoc(Title: "单体虚弱",
-        Description: "给予目标{IfUpgraded:show:5|3}层虚弱。");
+        Description: "给予目标{IfUpgraded:show:3|2}层虚弱。");
 }
 
 public sealed class DeniaWeakAllChoice : DeniaTargetChoice
 {
     public override string PortraitPath => "res://images/packed/card_portraits/denia/card_face_long_time_no_see.png";
     public override List<(string, string)>? Localization => new CardLoc(Title: "全体虚弱",
-        Description: "给予所有敌人{IfUpgraded:show:3|2}层虚弱。");
+        Description: "给予所有敌人{IfUpgraded:show:2|1}层虚弱。");
 }
 
 public sealed class DeniaStrengthSingleChoice : DeniaTargetChoice
@@ -54,5 +54,19 @@ public sealed class DeniaStrengthAllChoice : DeniaTargetChoice
 {
     public override string PortraitPath => "res://images/packed/card_portraits/denia/card_face_knock_door.png";
     public override List<(string, string)>? Localization => new CardLoc(Title: "全体失去力量",
-        Description: "令所有敌人失去{IfUpgraded:show:6|4}点力量。持续1回合。");
+        Description: "令所有敌人失去{IfUpgraded:show:6|5}点力量。持续1回合。");
+}
+
+public sealed class DeniaItsMyTurnSwitchChoice : DeniaTargetChoice
+{
+    public override string PortraitPath => "res://images/packed/card_portraits/denia/card_face_its_my_turn.png";
+    public override List<(string, string)>? Localization => new CardLoc(Title: "切换到粉色形态",
+        Description: "切换到[color=#9A6A18]粉色形态[/color]，不消耗黯核。");
+}
+
+public sealed class DeniaItsMyTurnStayBlackChoice : DeniaTargetChoice
+{
+    public override string PortraitPath => "res://images/packed/card_portraits/denia/card_face_its_my_turn.png";
+    public override List<(string, string)>? Localization => new CardLoc(Title: "保留黑色形态",
+        Description: "消耗1点黯核，不切换到[color=#9A6A18]粉色形态[/color]。");
 }

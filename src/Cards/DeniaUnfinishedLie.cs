@@ -18,13 +18,13 @@ public sealed class DeniaUnfinishedLie : DeniaCard
     public DeniaUnfinishedLie() : base(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy) { }
 
     public override System.Collections.Generic.List<(string, string)>? Localization => new CardLoc(Title: "未竟的谎言",
-            Description: "提高聚爆上限{IfUpgraded:show:5|3}，附加{IfUpgraded:show:12|8}[color=#9A6A18]聚爆[/color]。若这张牌触发引爆，获得1点能量。\n虚质强化：附加的[color=#9A6A18]聚爆[/color]层数和聚爆上限都+2。");
+            Description: "提高聚爆上限{IfUpgraded:show:7|5}，附加{IfUpgraded:show:12|8}[color=#9A6A18]聚爆[/color]。若这张牌触发引爆，获得1点能量。\n虚质强化：附加的[color=#9A6A18]聚爆[/color]层数和聚爆上限都+2。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         ArgumentNullException.ThrowIfNull(play.Target);
 
-        int cu = IsUpgraded ? 5 : 3;
+        int cu = IsUpgraded ? 7 : 5;
         int bu = IsUpgraded ? 12 : 8;
         if (await TrySpendVirtualMatter(play))
         {

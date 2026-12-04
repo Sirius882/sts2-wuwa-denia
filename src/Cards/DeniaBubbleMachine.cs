@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace Denia;
 
-/// <summary>泡泡机 — Uncommon Skill, 0e, Retain. 7 block + 7 if form switched; upg +3; VM +2.</summary>
+/// <summary>泡泡机 — Uncommon Skill, 0e, Retain. 6 block + 6 if form switched; upg +3; VM +2.</summary>
 [Pool(typeof(DeniaCardPool))]
 public sealed class DeniaBubbleMachine : DeniaCard
 {
@@ -21,7 +21,7 @@ public sealed class DeniaBubbleMachine : DeniaCard
         new[] { CardKeyword.Retain };
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        new[] { new BlockVar(7m, ValueProp.Move) };
+        new[] { new BlockVar(6m, ValueProp.Move) };
 
     public override bool GainsBlock => true;
 

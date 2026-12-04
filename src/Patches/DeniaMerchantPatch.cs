@@ -32,12 +32,30 @@ public static class DeniaMerchantPatch
         {
             if (players[i].Character is not Denia) continue;
             var container = visuals[i];
+
+            if (DeniaModConfig.UseCodeAnimation && container.GetNodeOrNull<DeniaPinkIdleVisual>("DeniaMerchRig") == null)
+            {
+                HideSpineChildren(container);
+                var merchRig = new DeniaPinkIdleVisual
+                {
+                    Name = "DeniaMerchRig",
+                    VideoClip = "pink_idle",
+                    LoadVideoOnReady = false,
+                    Position = new Vector2(0f, 15f),
+                };
+                container.AddChild(merchRig);
+                float baseH = merchRig.LayoutHeight > 0f ? merchRig.LayoutHeight : 350f;
+                float s = 440f / baseH;
+                merchRig.Scale = new Vector2(s, s);
+                merchRig.SetVideoPlayback(false);
+                merchRig.SetRelaxed(true);
+                continue;
+            }
+
             if (container.GetNodeOrNull<Sprite2D>("DeniaMerchSprite") != null) continue;
 
             // 隐藏原版 Spine 模型
-            foreach (var child in container.GetChildren())
-                if (child is Node2D n2d && n2d.GetClass() == "SpineSprite")
-                    n2d.Visible = false;
+            HideSpineChildren(container);
 
             // 缩放匹配容器 — 以 447x700 为基准
             float scale = Mathf.Min(420f / tex.GetWidth(), 430f / tex.GetHeight());
@@ -51,6 +69,13 @@ public static class DeniaMerchantPatch
             };
             container.AddChild(sprite);
         }
+    }
+
+    private static void HideSpineChildren(Node container)
+    {
+        foreach (var child in container.GetChildren())
+            if (child is Node2D n2d && n2d.GetClass() == "SpineSprite")
+                n2d.Visible = false;
     }
 }
 
@@ -83,8 +108,6 @@ public static class DeniaFakeMerchantPatch
 
     private static void ReplacePlaceholderVisual(NCreatureVisuals visuals, Texture2D tex)
     {
-        if (visuals.GetNodeOrNull<Sprite2D>("DeniaFakeMerchantSprite") != null) return;
-
         var body = visuals.GetNodeOrNull<Node2D>("%Visuals");
         if (body != null && GodotObject.IsInstanceValid(body))
             body.Visible = false;
@@ -97,6 +120,27 @@ public static class DeniaFakeMerchantPatch
             bounds.OffsetRight = 105f;
             bounds.OffsetBottom = 0f;
         }
+
+        if (DeniaModConfig.UseCodeAnimation && visuals.GetNodeOrNull<DeniaPinkIdleVisual>("DeniaFakeMerchantRig") == null)
+        {
+            var rig = new DeniaPinkIdleVisual
+            {
+                Name = "DeniaFakeMerchantRig",
+                VideoClip = "pink_idle",
+                LoadVideoOnReady = false,
+                Position = Vector2.Zero,
+            };
+            visuals.AddChild(rig);
+            visuals.MoveChild(rig, 0);
+            float baseH = rig.LayoutHeight > 0f ? rig.LayoutHeight : 350f;
+            float s = 285f / baseH;
+            rig.Scale = new Vector2(s, s);
+            rig.SetVideoPlayback(false);
+            rig.SetRelaxed(true);
+            return;
+        }
+
+        if (visuals.GetNodeOrNull<Sprite2D>("DeniaFakeMerchantSprite") != null) return;
 
         float scale = Mathf.Min(210f / tex.GetWidth(), 270f / tex.GetHeight());
         var sprite = new Sprite2D

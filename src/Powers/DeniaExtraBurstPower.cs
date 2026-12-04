@@ -14,9 +14,10 @@ namespace Denia;
 public class DeniaExtraBurstPower : CustomPowerModel
 {
     public override PowerType Type => PowerType.Buff;
-    // 比例分母（10 或 7）由具体状态决定，不叠加层数
-    public virtual int RatioDenominator => 10;
+    // 比例分母（12/10/8）与是否含黯核强化由具体状态子类决定，不叠加层数
+    public virtual int RatioDenominator => 12;
     public virtual int FlatBonus => 0;
+    public virtual bool IsEnhanced => false;
     public override PowerStackType StackType => PowerStackType.Single;
     protected override bool IsVisibleInternal => true;
 
@@ -41,17 +42,21 @@ public class DeniaExtraBurstPower : CustomPowerModel
 
 }
 
-public class DeniaExtraBurstEnhancedPower : DeniaExtraBurstPower
+public sealed class DeniaExtraBurstEnhancedPower : DeniaExtraBurstPower
 {
-    public override int RatioDenominator => 7;
+    public override int RatioDenominator => 10;
+    public override bool IsEnhanced => true;
 }
 
 public sealed class DeniaExtraBurstUpgradedPower : DeniaExtraBurstPower
 {
-    public override int FlatBonus => 2;
+    public override int FlatBonus => 1;
+    public override int RatioDenominator => 10;
 }
 
-public sealed class DeniaExtraBurstUpgradedEnhancedPower : DeniaExtraBurstEnhancedPower
+public sealed class DeniaExtraBurstUpgradedEnhancedPower : DeniaExtraBurstPower
 {
-    public override int FlatBonus => 2;
+    public override int FlatBonus => 1;
+    public override int RatioDenominator => 8;
+    public override bool IsEnhanced => true;
 }

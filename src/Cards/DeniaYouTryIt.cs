@@ -17,7 +17,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace Denia;
 
-/// <summary>你也试试？ — Rare Attack, 0e. This turn, each subsequent card adds 2(4) burst cap, or Melts at full cap.</summary>
+/// <summary>你也试试？ — Rare Attack, 0e. This turn, each subsequent card adds 3(5) burst cap, or Melts at full cap.</summary>
 [Pool(typeof(DeniaCardPool))]
 public sealed class DeniaYouTryIt : DeniaCard
 {
@@ -28,12 +28,12 @@ public sealed class DeniaYouTryIt : DeniaCard
         : base(0, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "你也试试？",
-            Description: "打出此牌后，本回合内你每打出一张牌，给该敌人附加{IfUpgraded:show:4|2}点[color=#9A6A18]聚爆上限[/color]。若触发时上限已满40，改为熔解1{IfUpgraded:show:，且此熔解不消耗聚爆层数|}。");
+            Description: "打出此牌后，本回合内你每打出一张牌，给该敌人附加{IfUpgraded:show:5|3}点[color=#9A6A18]聚爆上限[/color]。若触发时上限已满40，改为熔解1{IfUpgraded:show:，且此熔解不消耗聚爆层数|}。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         ArgumentNullException.ThrowIfNull(play.Target);
-        int amount = IsUpgraded ? 4 : 2;
+        int amount = IsUpgraded ? 5 : 3;
         await PowerCmd.Apply<DeniaYouTryItPower>(ctx, play.Target, amount, Owner.Creature, this);
     }
 
@@ -58,7 +58,7 @@ public sealed class DeniaYouTryItPower : CustomPowerModel
         if (Owner.IsDead || Applier == null || cardPlay.Card.Owner.Creature != Applier) return;
         if (AemeathFusionBurstState.GetFusionBurstCap(Owner) >= 40)
         {
-            if (Amount == 4)
+            if (Amount == 5)
             {
                 using (DeniaMeltProtectPatch.BeginPreserve(cardPlay.Card))
                     await AemeathFusionBurstState.ResolveMelt(Owner, Applier, cardPlay.Card, 1);

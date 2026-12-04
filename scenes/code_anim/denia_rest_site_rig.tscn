@@ -1,0 +1,1698 @@
+[gd_scene load_steps=37 format=3]
+
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/ground_shadow.png" id="1_a46eq"]
+[ext_resource type="Shader" path="res://shaders/denia_rest_site_firelight.gdshader" id="2_8u4tw"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/coat_tail_back_firemask.png" id="3_ncl4o"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/coat_tail_back.png" id="4_npquv"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/hair_back_firemask.png" id="5_5c8m3"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/hair_back.png" id="6_42udr"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/body_seat_firemask.png" id="7_d0wf0"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/body_seat.png" id="8_h0qru"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/staff_ribbons_firemask.png" id="9_nyoef"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/staff_ribbons.png" id="10_amjwy"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/head_main_firemask.png" id="11_bd0jh"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/head_main.png" id="12_i7sek"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/eyes_closed.png" id="13_hoer6"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/ahoge_firemask.png" id="14_2rtly"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_rest_site/ahoge.png" id="15_ka8o3"]
+[ext_resource type="Shader" path="res://shaders/denia_code_glow.gdshader" id="16_a7dm3"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_pink/vfx_orb_glow.png" id="17_vaowc"]
+[ext_resource type="Shader" path="res://shaders/denia_code_sparkle.gdshader" id="18_k58r3"]
+[ext_resource type="Texture2D" path="res://images/code_anim/denia_pink/vfx_spark_star.png" id="19_lmfbh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w5ooh"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_mask = ExtResource("3_ncl4o")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.3
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ftmkx"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_mask = ExtResource("5_5c8m3")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.3
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ja8d"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_mask = ExtResource("7_d0wf0")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.3
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2u2h4"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_mask = ExtResource("9_nyoef")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.3
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfx08"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_mask = ExtResource("11_bd0jh")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.3
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4shyq"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.0
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_std4d"]
+shader = ExtResource("2_8u4tw")
+shader_parameter/fire_mask = ExtResource("14_2rtly")
+shader_parameter/fire_tint = Color(1, 0.58, 0.24, 1)
+shader_parameter/ambient_tint = Color(1, 0.96, 0.96, 1)
+shader_parameter/fire_intensity = 0.3
+shader_parameter/light_on = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3mx2q"]
+shader = ExtResource("16_a7dm3")
+shader_parameter/pulse = 0.72
+shader_parameter/tint = Color(0.95, 0.8, 1, 0.55)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ifvfy"]
+shader = ExtResource("18_k58r3")
+shader_parameter/pulse = 0.85
+shader_parameter/tint = Color(1, 0.9, 0.98, 0.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kk4e7"]
+shader = ExtResource("18_k58r3")
+shader_parameter/pulse = 0.85
+shader_parameter/tint = Color(1, 0.9, 0.98, 0.65)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sigd1"]
+shader = ExtResource("18_k58r3")
+shader_parameter/pulse = 0.85
+shader_parameter/tint = Color(1, 0.9, 0.98, 0.65)
+
+[sub_resource type="Animation" id="Animation_3f5tr"]
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Root/Hip:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-30, -358.1), Vector2(-30, -357), Vector2(-30, -355.9), Vector2(-30, -357), Vector2(-30, -358.1), Vector2(-30, -357), Vector2(-30, -355.9), Vector2(-30, -357), Vector2(-30, -358.1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Root/Hip/BodySeat:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.004, 1.005), Vector2(1, 1), Vector2(1.004, 1.005), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Root/Hip/BodySeat:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.004900332889206208, 0.0009933466539753062, -0.004900332889206208, -0.000993346653975308, 0.004900332889206208, 0.0009933466539753084, -0.004900332889206209, -0.0009933466539753047, 0.004900332889206208]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Root/Hip/CoatTailBack:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.006547361849292466, 0.023306816361588198, 0.014547361849292468, -0.015306816361588198, -0.0065473618492924695, 0.023306816361588194, 0.014547361849292473, -0.015306816361588194, -0.006547361849292475]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Root/Hip/BodySeat/HairBack:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.017540720768248978, 0.01791240963619141, -0.007540720768248978, -0.00791240963619141, 0.017540720768248978, 0.017912409636191413, -0.007540720768248963, -0.007912409636191425, 0.017540720768248964]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Root/Hip/BodySeat/StaffRibbons:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.010068559148641132, 0.03441073967710971, 0.026068559148641136, -0.01841073967710971, -0.010068559148641128, 0.03441073967710971, 0.026068559148641132, -0.018410739677109704, -0.010068559148641135]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D/Root/Hip/BodySeat/Head:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.01728615586646522, 0.011711957540458843, -0.007286155866465217, -0.0017119575404588444, 0.017286155866465217, 0.011711957540458846, -0.0072861558664652154, -0.0017119575404588479, 0.017286155866465217]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Skeleton2D/Root/Hip/BodySeat/Head/Ahoge:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.02269269684646187, 0.035341781361931654, -0.022692696846461868, -0.03534178136193166, 0.02269269684646186, 0.03534178136193167, -0.022692696846461857, -0.03534178136193167, 0.022692696846461854]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("VisualLayers/eyes_closed:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.72, 5.9, 6.25, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/fire_tint")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/ambient_tint")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/fire_intensity")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.28]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/fire_tint")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/ambient_tint")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/fire_intensity")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.28]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/fire_tint")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/ambient_tint")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/fire_intensity")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.28]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/fire_tint")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/ambient_tint")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/fire_intensity")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.28]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/fire_tint")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/ambient_tint")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/fire_intensity")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.28]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/fire_tint")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/ambient_tint")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/fire_intensity")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/fire_tint")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.58, 0.24, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/ambient_tint")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.97, 0.95, 1)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/fire_intensity")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.28]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("AmbientVFX/Mote1:position")
+tracks/30/interp = 2
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(245, -340), Vector2(260, -372), Vector2(245, -340)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("AmbientVFX/Mote2:position")
+tracks/31/interp = 2
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-310, -280), Vector2(-296, -310), Vector2(-310, -280)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("AmbientVFX/Mote3:position")
+tracks/32/interp = 2
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-240, -640), Vector2(-226, -668), Vector2(-240, -640)]
+}
+
+[sub_resource type="Animation" id="Animation_7pue6"]
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Root/Hip:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-30, -358.1), Vector2(-30, -357), Vector2(-30, -355.9), Vector2(-30, -357), Vector2(-30, -358.1), Vector2(-30, -357), Vector2(-30, -355.9), Vector2(-30, -357), Vector2(-30, -358.1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Root/Hip/BodySeat:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.004, 1.005), Vector2(1, 1), Vector2(1.004, 1.005), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Root/Hip/BodySeat:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.004900332889206208, 0.0009933466539753062, -0.004900332889206208, -0.000993346653975308, 0.004900332889206208, 0.0009933466539753084, -0.004900332889206209, -0.0009933466539753047, 0.004900332889206208]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Root/Hip/CoatTailBack:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.006547361849292466, 0.023306816361588198, 0.014547361849292468, -0.015306816361588198, -0.0065473618492924695, 0.023306816361588194, 0.014547361849292473, -0.015306816361588194, -0.006547361849292475]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Root/Hip/BodySeat/HairBack:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.017540720768248978, 0.01791240963619141, -0.007540720768248978, -0.00791240963619141, 0.017540720768248978, 0.017912409636191413, -0.007540720768248963, -0.007912409636191425, 0.017540720768248964]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Root/Hip/BodySeat/StaffRibbons:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.010068559148641132, 0.03441073967710971, 0.026068559148641136, -0.01841073967710971, -0.010068559148641128, 0.03441073967710971, 0.026068559148641132, -0.018410739677109704, -0.010068559148641135]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D/Root/Hip/BodySeat/Head:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.01728615586646522, 0.011711957540458843, -0.007286155866465217, -0.0017119575404588444, 0.017286155866465217, 0.011711957540458846, -0.0072861558664652154, -0.0017119575404588479, 0.017286155866465217]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Skeleton2D/Root/Hip/BodySeat/Head/Ahoge:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.02269269684646187, 0.035341781361931654, -0.022692696846461868, -0.03534178136193166, 0.02269269684646186, 0.03534178136193167, -0.022692696846461857, -0.03534178136193167, 0.022692696846461854]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("VisualLayers/eyes_closed:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.72, 5.9, 6.25, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/fire_tint")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/ambient_tint")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/fire_intensity")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.34]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/fire_tint")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/ambient_tint")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/fire_intensity")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.34]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/fire_tint")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/ambient_tint")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/fire_intensity")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.34]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/fire_tint")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/ambient_tint")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/fire_intensity")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.34]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/fire_tint")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/ambient_tint")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/fire_intensity")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.34]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/fire_tint")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/ambient_tint")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/fire_intensity")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/fire_tint")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.72, 0.28, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/ambient_tint")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 0.96, 0.9, 1)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/fire_intensity")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.34]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("AmbientVFX/Mote1:position")
+tracks/30/interp = 2
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(245, -340), Vector2(260, -372), Vector2(245, -340)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("AmbientVFX/Mote2:position")
+tracks/31/interp = 2
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-310, -280), Vector2(-296, -310), Vector2(-310, -280)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("AmbientVFX/Mote3:position")
+tracks/32/interp = 2
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-240, -640), Vector2(-226, -668), Vector2(-240, -640)]
+}
+
+[sub_resource type="Animation" id="Animation_5sqtq"]
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Skeleton2D/Root/Hip:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(-30, -358.1), Vector2(-30, -357), Vector2(-30, -355.9), Vector2(-30, -357), Vector2(-30, -358.1), Vector2(-30, -357), Vector2(-30, -355.9), Vector2(-30, -357), Vector2(-30, -358.1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Skeleton2D/Root/Hip/BodySeat:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.004, 1.005), Vector2(1, 1), Vector2(1.004, 1.005), Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Skeleton2D/Root/Hip/BodySeat:rotation")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.004900332889206208, 0.0009933466539753062, -0.004900332889206208, -0.000993346653975308, 0.004900332889206208, 0.0009933466539753084, -0.004900332889206209, -0.0009933466539753047, 0.004900332889206208]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Skeleton2D/Root/Hip/CoatTailBack:rotation")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.006547361849292466, 0.023306816361588198, 0.014547361849292468, -0.015306816361588198, -0.0065473618492924695, 0.023306816361588194, 0.014547361849292473, -0.015306816361588194, -0.006547361849292475]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Skeleton2D/Root/Hip/BodySeat/HairBack:rotation")
+tracks/4/interp = 2
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.017540720768248978, 0.01791240963619141, -0.007540720768248978, -0.00791240963619141, 0.017540720768248978, 0.017912409636191413, -0.007540720768248963, -0.007912409636191425, 0.017540720768248964]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Skeleton2D/Root/Hip/BodySeat/StaffRibbons:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.010068559148641132, 0.03441073967710971, 0.026068559148641136, -0.01841073967710971, -0.010068559148641128, 0.03441073967710971, 0.026068559148641132, -0.018410739677109704, -0.010068559148641135]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Skeleton2D/Root/Hip/BodySeat/Head:rotation")
+tracks/6/interp = 2
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.01728615586646522, 0.011711957540458843, -0.007286155866465217, -0.0017119575404588444, 0.017286155866465217, 0.011711957540458846, -0.0072861558664652154, -0.0017119575404588479, 0.017286155866465217]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Skeleton2D/Root/Hip/BodySeat/Head/Ahoge:rotation")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 5, 6, 7, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.02269269684646187, 0.035341781361931654, -0.022692696846461868, -0.03534178136193166, 0.02269269684646186, 0.03534178136193167, -0.022692696846461857, -0.03534178136193167, 0.022692696846461854]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("VisualLayers/eyes_closed:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.72, 5.9, 6.25, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/fire_tint")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/ambient_tint")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/fire_intensity")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.26]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/fire_tint")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/ambient_tint")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/fire_intensity")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.26]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/fire_tint")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/ambient_tint")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/fire_intensity")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.26]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/fire_tint")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/ambient_tint")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/fire_intensity")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.26]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/fire_tint")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/ambient_tint")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/fire_intensity")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.26]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/fire_tint")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/ambient_tint")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/fire_intensity")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/fire_tint")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.56, 0.84, 1, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/ambient_tint")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.95, 0.97, 1.02, 1)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/fire_intensity")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.26]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("AmbientVFX/Mote1:position")
+tracks/30/interp = 2
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(245, -340), Vector2(260, -372), Vector2(245, -340)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("AmbientVFX/Mote2:position")
+tracks/31/interp = 2
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-310, -280), Vector2(-296, -310), Vector2(-310, -280)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("AmbientVFX/Mote3:position")
+tracks/32/interp = 2
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 4, 8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-240, -640), Vector2(-226, -668), Vector2(-240, -640)]
+}
+
+[sub_resource type="Animation" id="Animation_gupl2"]
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/light_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/light_on")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/light_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/light_on")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/light_on")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/light_on")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/light_on")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AmbientVFX:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(0.55, 0.58, 0.72, 0.35)]
+}
+
+[sub_resource type="Animation" id="Animation_nqqr2"]
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VisualLayers/coat_tail_back/Sprite:material:shader_parameter/light_on")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VisualLayers/hair_back/Sprite:material:shader_parameter/light_on")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("VisualLayers/body_seat/Sprite:material:shader_parameter/light_on")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("VisualLayers/staff_ribbons/Sprite:material:shader_parameter/light_on")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("VisualLayers/head_main/Sprite:material:shader_parameter/light_on")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("VisualLayers/eyes_closed/Sprite:material:shader_parameter/light_on")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("VisualLayers/ahoge/Sprite:material:shader_parameter/light_on")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("AmbientVFX:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6csfm"]
+_data = {
+&"glory_loop": SubResource("Animation_5sqtq"),
+&"hive_loop": SubResource("Animation_7pue6"),
+&"light_off": SubResource("Animation_gupl2"),
+&"light_on": SubResource("Animation_nqqr2"),
+&"overgrowth_loop": SubResource("Animation_3f5tr")
+}
+
+[node name="DeniaRestSiteRig" type="Node2D"]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+
+[node name="Root" type="Bone2D" parent="Skeleton2D"]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 40.0
+bone_angle = 0.0
+
+[node name="Hip" type="Bone2D" parent="Skeleton2D/Root"]
+position = Vector2(-30, -357)
+rest = Transform2D(1, 0, 0, 1, -30, -357)
+auto_calculate_length_and_angle = false
+length = 60.0
+bone_angle = 0.0
+
+[node name="CoatTailBack" type="Bone2D" parent="Skeleton2D/Root/Hip"]
+position = Vector2(-245, 185)
+rest = Transform2D(1, 0, 0, 1, -245, 185)
+auto_calculate_length_and_angle = false
+length = 150.0
+bone_angle = 0.0
+
+[node name="RT_coat_tail_back" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/CoatTailBack"]
+remote_path = NodePath("../../../../../VisualLayers/coat_tail_back")
+
+[node name="BodySeat" type="Bone2D" parent="Skeleton2D/Root/Hip"]
+rest = Transform2D(1, 0, 0, 1, 0, 0)
+auto_calculate_length_and_angle = false
+length = 160.0
+bone_angle = 0.0
+
+[node name="HairBack" type="Bone2D" parent="Skeleton2D/Root/Hip/BodySeat"]
+position = Vector2(-95, -275)
+rest = Transform2D(1, 0, 0, 1, -95, -275)
+auto_calculate_length_and_angle = false
+length = 210.0
+bone_angle = 0.0
+
+[node name="RT_hair_back" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/BodySeat/HairBack"]
+remote_path = NodePath("../../../../../../VisualLayers/hair_back")
+
+[node name="StaffRibbons" type="Bone2D" parent="Skeleton2D/Root/Hip/BodySeat"]
+position = Vector2(-187, -280)
+rest = Transform2D(1, 0, 0, 1, -187, -280)
+auto_calculate_length_and_angle = false
+length = 260.0
+bone_angle = 0.0
+
+[node name="RT_staff_ribbons" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/BodySeat/StaffRibbons"]
+remote_path = NodePath("../../../../../../VisualLayers/staff_ribbons")
+
+[node name="Head" type="Bone2D" parent="Skeleton2D/Root/Hip/BodySeat"]
+position = Vector2(10, -289)
+rest = Transform2D(1, 0, 0, 1, 10, -289)
+auto_calculate_length_and_angle = false
+length = 120.0
+bone_angle = 0.0
+
+[node name="Ahoge" type="Bone2D" parent="Skeleton2D/Root/Hip/BodySeat/Head"]
+position = Vector2(-43, -178)
+rest = Transform2D(1, 0, 0, 1, -43, -178)
+auto_calculate_length_and_angle = false
+length = 34.0
+bone_angle = 0.0
+
+[node name="RT_ahoge" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/BodySeat/Head/Ahoge"]
+remote_path = NodePath("../../../../../../../VisualLayers/ahoge")
+
+[node name="RT_head_main" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/BodySeat/Head"]
+remote_path = NodePath("../../../../../../VisualLayers/head_main")
+
+[node name="RT_eyes_closed" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/BodySeat/Head"]
+remote_path = NodePath("../../../../../../VisualLayers/eyes_closed")
+
+[node name="RT_body_seat" type="RemoteTransform2D" parent="Skeleton2D/Root/Hip/BodySeat"]
+remote_path = NodePath("../../../../../VisualLayers/body_seat")
+
+[node name="RT_ground_shadow" type="RemoteTransform2D" parent="Skeleton2D/Root"]
+remote_path = NodePath("../../../VisualLayers/ground_shadow")
+
+[node name="VisualLayers" type="Node2D" parent="."]
+
+[node name="ground_shadow" type="Node2D" parent="VisualLayers"]
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/ground_shadow"]
+texture_filter = 4
+position = Vector2(-260, -55)
+texture = ExtResource("1_a46eq")
+centered = false
+
+[node name="coat_tail_back" type="Node2D" parent="VisualLayers"]
+position = Vector2(-275, -172)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/coat_tail_back"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_w5ooh")
+position = Vector2(-200, -30)
+texture = ExtResource("4_npquv")
+centered = false
+
+[node name="hair_back" type="Node2D" parent="VisualLayers"]
+position = Vector2(-125, -632)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/hair_back"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_ftmkx")
+position = Vector2(-236, -62)
+texture = ExtResource("6_42udr")
+centered = false
+
+[node name="body_seat" type="Node2D" parent="VisualLayers"]
+position = Vector2(-30, -357)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/body_seat"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_5ja8d")
+position = Vector2(-370, -565)
+texture = ExtResource("8_h0qru")
+centered = false
+
+[node name="staff_ribbons" type="Node2D" parent="VisualLayers"]
+position = Vector2(-217, -637)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/staff_ribbons"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_2u2h4")
+position = Vector2(-78, 13)
+texture = ExtResource("10_amjwy")
+centered = false
+
+[node name="head_main" type="Node2D" parent="VisualLayers"]
+position = Vector2(-20, -646)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/head_main"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_lfx08")
+position = Vector2(-113, -244)
+texture = ExtResource("12_i7sek")
+centered = false
+
+[node name="eyes_closed" type="Node2D" parent="VisualLayers"]
+visible = false
+position = Vector2(-20, -646)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/eyes_closed"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_4shyq")
+position = Vector2(-51, -90)
+texture = ExtResource("13_hoer6")
+centered = false
+
+[node name="ahoge" type="Node2D" parent="VisualLayers"]
+position = Vector2(-63, -824)
+
+[node name="Sprite" type="Sprite2D" parent="VisualLayers/ahoge"]
+texture_filter = 4
+material = SubResource("ShaderMaterial_std4d")
+position = Vector2(-25, -54)
+texture = ExtResource("15_ka8o3")
+centered = false
+
+[node name="AmbientVFX" type="Node2D" parent="."]
+
+[node name="StaffOrbBloom" type="Sprite2D" parent="AmbientVFX"]
+material = SubResource("ShaderMaterial_3mx2q")
+position = Vector2(-281, -757)
+scale = Vector2(0.32, 0.32)
+texture = ExtResource("17_vaowc")
+
+[node name="Mote1" type="Sprite2D" parent="AmbientVFX"]
+material = SubResource("ShaderMaterial_ifvfy")
+position = Vector2(245, -340)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("19_lmfbh")
+
+[node name="Mote2" type="Sprite2D" parent="AmbientVFX"]
+material = SubResource("ShaderMaterial_kk4e7")
+position = Vector2(-310, -280)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("19_lmfbh")
+
+[node name="Mote3" type="Sprite2D" parent="AmbientVFX"]
+material = SubResource("ShaderMaterial_sigd1")
+position = Vector2(-240, -640)
+scale = Vector2(0.26, 0.26)
+texture = ExtResource("19_lmfbh")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_6csfm")
+}
+autoplay = "overgrowth_loop"

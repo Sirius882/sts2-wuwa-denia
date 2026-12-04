@@ -6,10 +6,10 @@ public sealed class DeniaHappyBirthday : DeniaCard
     public override string PortraitPath => "res://images/packed/card_portraits/denia/card_face_happy_birthday.png";
     public DeniaHappyBirthday() : base(1, CardType.Skill, CardRarity.Rare, TargetType.Self) { }
     public override IEnumerable<CardKeyword> CanonicalKeywords => new[] { CardKeyword.Exhaust };
-    public override List<(string, string)>? Localization => new CardLoc(Title: "生日快乐", Description: "所有我方玩家获得{IfUpgraded:show:5|3}点[color=#9A6A18]蔽星[/color]。");
+    public override List<(string, string)>? Localization => new CardLoc(Title: "生日快乐", Description: "所有我方玩家获得{IfUpgraded:show:3|2}点[color=#9A6A18]蔽星[/color]。");
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        int amount = IsUpgraded ? 5 : 3;
+        int amount = IsUpgraded ? 3 : 2;
         var combatState = Owner.Creature.CombatState;
         if (combatState == null)
         {

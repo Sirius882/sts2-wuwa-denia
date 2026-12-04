@@ -16,7 +16,7 @@ using TuneStrain;
 
 namespace Denia;
 
-/// <summary>最后的谎言 — Common Attack: bias 1, dmg 1/3, select 2/3 deck cards for temp response.</summary>
+/// <summary>最后的谎言 — Common Attack: bias 1, dmg 3/5, select 2/3 deck cards for temp response.</summary>
 [Pool(typeof(DeniaCardPool))]
 public sealed class DeniaLastLie : DeniaCard
 {
@@ -26,7 +26,7 @@ public sealed class DeniaLastLie : DeniaCard
         new[] { TuneStrainKeywords.TuneStrainResponse };
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        new DynamicVar[] { new DamageVar(1m, ValueProp.Move) };
+        new DynamicVar[] { new DamageVar(3m, ValueProp.Move) };
 
     public override string PortraitPath =>
         "res://images/packed/card_portraits/denia/card_face_last_lie.png";

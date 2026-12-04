@@ -25,7 +25,7 @@ public sealed class DeniaPleaseDoNotForgiveMe : DeniaCard
         : base(1, CardType.Skill, CardRarity.Common, TargetType.Self) { }
 
     public override List<(string, string)>? Localization => new CardLoc(Title: "请您不要···宽恕我",
-            Description: "在粉色形态下，切换到黑色形态，不获得卡牌直视我和怜悯我，获得4层蔽星、2力量并切换到共鸣模态·集谐，退出黑色形态时，失去由此获得的蔽星并退出共鸣模态·集谐。");
+            Description: "在粉色形态下，切换到黑色形态，不获得卡牌直视我和怜悯我，获得3层蔽星、2力量并切换到共鸣模态·集谐，退出黑色形态时，失去由此获得的蔽星并退出共鸣模态·集谐。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -35,11 +35,11 @@ public sealed class DeniaPleaseDoNotForgiveMe : DeniaCard
         await DeniaFormHelper.MarkForgiveMePathThisBlackForm(Owner.Creature, Owner.Creature, this);
 
         await PowerCmd.Apply<DeniaShroudedStarPower>(
-            ctx, Owner.Creature, 4, Owner.Creature, this);
+            ctx, Owner.Creature, 3, Owner.Creature, this);
         await PowerCmd.Apply<MegaCrit.Sts2.Core.Models.Powers.StrengthPower>(ctx, Owner.Creature, 2m, Owner.Creature, this);
         await PowerCmd.Apply<DeniaResonanceModePower>(ctx, Owner.Creature, 1m, Owner.Creature, this);
 
-        await DeniaFormHelper.AddBlackFormShroudedStarDebt(Owner.Creature, 4, Owner.Creature, this);
+        await DeniaFormHelper.AddBlackFormShroudedStarDebt(Owner.Creature, 3, Owner.Creature, this);
         await DeniaFormHelper.MarkTemporaryResonanceMode(Owner.Creature, Owner.Creature, this);
     }
 

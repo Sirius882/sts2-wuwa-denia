@@ -17,7 +17,7 @@ public sealed class DeniaBehave : DeniaCard
 {
     public override int CurrentVirtualMatterCost => 3;
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        new[] { new DamageVar(15m, ValueProp.Move) };
+        new[] { new DamageVar(12m, ValueProp.Move) };
 
     public override string PortraitPath =>
         "res://images/packed/card_portraits/denia/card_face_behave.png";

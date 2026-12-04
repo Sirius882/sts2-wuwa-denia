@@ -1,0 +1,132 @@
+{
+  "origin": [
+    485.0,
+    932.0
+  ],
+  "size": [
+    901,
+    958
+  ],
+  "parts": {
+    "ground_shadow": {
+      "id": "ground_shadow",
+      "png": "res://images/code_anim/denia_rest_site/ground_shadow.png",
+      "firemask": "",
+      "bbox": [
+        -260.0,
+        -55.0,
+        620.0,
+        110.0
+      ],
+      "size": [
+        620,
+        110
+      ]
+    },
+    "coat_tail_back": {
+      "id": "coat_tail_back",
+      "png": "res://images/code_anim/denia_rest_site/coat_tail_back.png",
+      "firemask": "res://images/code_anim/denia_rest_site/coat_tail_back_firemask.png",
+      "bbox": [
+        -475.0,
+        -202.0,
+        283.0,
+        169.0
+      ],
+      "size": [
+        283,
+        169
+      ]
+    },
+    "hair_back": {
+      "id": "hair_back",
+      "png": "res://images/code_anim/denia_rest_site/hair_back.png",
+      "firemask": "res://images/code_anim/denia_rest_site/hair_back_firemask.png",
+      "bbox": [
+        -361.0,
+        -694.0,
+        291.0,
+        495.0
+      ],
+      "size": [
+        291,
+        495
+      ]
+    },
+    "body_seat": {
+      "id": "body_seat",
+      "png": "res://images/code_anim/denia_rest_site/body_seat.png",
+      "firemask": "res://images/code_anim/denia_rest_site/body_seat_firemask.png",
+      "bbox": [
+        -400.0,
+        -922.0,
+        807.0,
+        939.0
+      ],
+      "size": [
+        807,
+        939
+      ]
+    },
+    "staff_ribbons": {
+      "id": "staff_ribbons",
+      "png": "res://images/code_anim/denia_rest_site/staff_ribbons.png",
+      "firemask": "res://images/code_anim/denia_rest_site/staff_ribbons_firemask.png",
+      "bbox": [
+        -295.0,
+        -624.0,
+        207.0,
+        604.0
+      ],
+      "size": [
+        207,
+        604
+      ]
+    },
+    "head_main": {
+      "id": "head_main",
+      "png": "res://images/code_anim/denia_rest_site/head_main.png",
+      "firemask": "res://images/code_anim/denia_rest_site/head_main_firemask.png",
+      "bbox": [
+        -133.0,
+        -890.0,
+        219.0,
+        257.0
+      ],
+      "size": [
+        219,
+        257
+      ]
+    },
+    "eyes_closed": {
+      "id": "eyes_closed",
+      "png": "res://images/code_anim/denia_rest_site/eyes_closed.png",
+      "firemask": "",
+      "bbox": [
+        -71.0,
+        -736.0,
+        110.0,
+        55.0
+      ],
+      "size": [
+        110,
+        55
+      ]
+    },
+    "ahoge": {
+      "id": "ahoge",
+      "png": "res://images/code_anim/denia_rest_site/ahoge.png",
+      "firemask": "res://images/code_anim/denia_rest_site/ahoge_firemask.png",
+      "bbox": [
+        -88.0,
+        -878.0,
+        51.0,
+        65.0
+      ],
+      "size": [
+        51,
+        65
+      ]
+    }
+  }
+}

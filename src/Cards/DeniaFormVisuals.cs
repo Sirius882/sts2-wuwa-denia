@@ -37,6 +37,7 @@ public static class DeniaFormPatch
     // 动画可增加透明留边，人物大小仍按最初 512 像素画布标定。
     internal const float BodyReferenceHeight = 512f;
     public const float PinkDeathDuration = 0f;
+    public const float PinkCodeDeathDuration = 1.80f;
 
     /// <summary>攻击和粉态衔接在 Fast 模式以三倍速播放，待机／泡泡／处决保持原速。</summary>
     internal static bool IsFastMode()
@@ -75,6 +76,52 @@ public static class DeniaFormPatch
 
     internal static bool IsDying(NCreature nc) => nc != null && _dying.Contains(nc);
     internal static float GetDeathDuration(NCreature nc) => GetSyncNode(nc)?.DeathDuration ?? PinkDeathDuration;
+
+    internal static void TriggerCodeAnim(Creature creature, string trigger)
+    {
+        try
+        {
+            if (!DeniaModConfig.UseCodeAnimation)
+                return;
+            var node = GetCreatureNode(creature);
+            if (node == null) return;
+            EnsureOverlays(node);
+            GetSyncNode(node)?.TriggerPinkCodeAnim(trigger, creature);
+        }
+        catch { }
+    }
+
+    internal static void SyncPinkLowHealth(Creature creature)
+    {
+        try
+        {
+            if (!DeniaModConfig.UseCodeAnimation) return;
+            var node = GetCreatureNode(creature);
+            if (node == null) return;
+            GetSyncNode(node)?.SyncLowHealth(creature);
+        }
+        catch { }
+    }
+
+    internal static bool IsPinkPlayingHurt(NCreatureVisuals visuals)
+    {
+        try
+        {
+            if (visuals == null || !GodotObject.IsInstanceValid(visuals)) return false;
+            return visuals.GetNodeOrNull<DeniaFormOverlaySync>(SyncNodeName)?.IsCodeHurtPlaying() == true;
+        }
+        catch { return false; }
+    }
+
+    internal static bool IsPinkPlayingIdle(NCreatureVisuals visuals)
+    {
+        try
+        {
+            if (visuals == null || !GodotObject.IsInstanceValid(visuals)) return false;
+            return visuals.GetNodeOrNull<DeniaFormOverlaySync>(SyncNodeName)?.IsCodeIdlePlaying() == true;
+        }
+        catch { return false; }
+    }
 
     internal static void SetDying(NCreature nc, bool active)
     {
@@ -451,21 +498,45 @@ public static class DeniaFormPatch
             if (!IsDying(node))
             {
                 bool isBlack = DeniaFormHelper.GetForm(creature) == DeniaForm.Black;
-                if (_pinkOverlay.TryGetValue(node, out var current) && current.Visible == isBlack)
-                    GetSyncNode(node)?.SetForm(isBlack);
-                if (_pinkOverlay.TryGetValue(node, out var pink) && pink != null && GodotObject.IsInstanceValid(pink))
+                var sync = GetSyncNode(node);
+                if (sync != null)
                 {
-                    pink.Visible = !isBlack;
-                    pink.Modulate = Colors.White;
-                    pink.Scale = Vector2.One;
-                    pink.Rotation = 0f;
+                    if (sync.NeedsFormSwitch(isBlack))
+                        sync.SetForm(isBlack);
+                    if (!sync.IsTransitioning)
+                    {
+                        if (_pinkOverlay.TryGetValue(node, out var pink) && pink != null && GodotObject.IsInstanceValid(pink))
+                        {
+                            pink.Visible = !isBlack;
+                            pink.Modulate = Colors.White;
+                            pink.Scale = Vector2.One;
+                            pink.Rotation = 0f;
+                        }
+                        if (_blackOverlay.TryGetValue(node, out var black) && black != null && GodotObject.IsInstanceValid(black))
+                        {
+                            black.Visible = isBlack;
+                            black.Modulate = Colors.White;
+                            black.Scale = Vector2.One;
+                            black.Rotation = 0f;
+                        }
+                    }
                 }
-                if (_blackOverlay.TryGetValue(node, out var black) && black != null && GodotObject.IsInstanceValid(black))
+                else
                 {
-                    black.Visible = isBlack;
-                    black.Modulate = Colors.White;
-                    black.Scale = Vector2.One;
-                    black.Rotation = 0f;
+                    if (_pinkOverlay.TryGetValue(node, out var pink) && pink != null && GodotObject.IsInstanceValid(pink))
+                    {
+                        pink.Visible = !isBlack;
+                        pink.Modulate = Colors.White;
+                        pink.Scale = Vector2.One;
+                        pink.Rotation = 0f;
+                    }
+                    if (_blackOverlay.TryGetValue(node, out var black) && black != null && GodotObject.IsInstanceValid(black))
+                    {
+                        black.Visible = isBlack;
+                        black.Modulate = Colors.White;
+                        black.Scale = Vector2.One;
+                        black.Rotation = 0f;
+                    }
                 }
 
                 HideTransient(node);
@@ -541,9 +612,21 @@ public partial class DeniaFormOverlaySync : Node
     private Vector2 _lastBoundsSize = Vector2.Zero;
     private double _layoutTimer;
 
-    public float DeathDuration => 0f;
+    public float DeathDuration => _useCodeAnimation ? DeniaFormPatch.PinkCodeDeathDuration : 0f;
 
     private AnimState _state = AnimState.Idle;
+    private DeniaFormSwitchVisual? _switchVisual;
+    private bool _targetIsBlack;
+    private bool _hasFormInitialized;
+
+    internal bool IsTransitioning => GodotObject.IsInstanceValid(_switchVisual) && _switchVisual!.IsPlaying;
+
+    internal bool NeedsFormSwitch(bool isBlack)
+    {
+        if (!_hasFormInitialized)
+            return true;
+        return IsTransitioning ? _targetIsBlack != isBlack : (_pink?.Visible == isBlack);
+    }
 
 
     public void Bind(
@@ -556,8 +639,12 @@ public partial class DeniaFormOverlaySync : Node
         _pink = pink;
         _black = black;
         _corpse = corpse;
+        _targetIsBlack = black.Visible;
+        _hasFormInitialized = pink.Visible || black.Visible;
         _layoutTimer = 0;
         ApplyAnimationSetting();
+        if (creatureNode?.Entity != null)
+            SyncLowHealth(creatureNode.Entity);
         SetProcess(true);
     }
 
@@ -710,11 +797,20 @@ public partial class DeniaFormOverlaySync : Node
         }
     }
 
+    private DeniaCodeRigIdleVisual? ActiveCodeRig =>
+        (IsCurrentlyBlack() ? _black : _pink)?.GetNodeOrNull<DeniaCodeRigIdleVisual>("Body/RealtimeIdle");
+
     public void ClearDeadState()
     {
+        _switchVisual?.Cancel();
         StopSingleHit();
         ResetBodyAnimation();
         _state = AnimState.Idle;
+        _targetIsBlack = IsCurrentlyBlack();
+        _pink?.GetNodeOrNull<DeniaCodeRigIdleVisual>("Body/RealtimeIdle")?.ReviveToIdle();
+        _black?.GetNodeOrNull<DeniaCodeRigIdleVisual>("Body/RealtimeIdle")?.ReviveToIdle();
+        if (_creatureNode?.Entity != null)
+            SyncLowHealth(_creatureNode.Entity);
         try
         {
             if (_corpse != null && GodotObject.IsInstanceValid(_corpse))
@@ -723,31 +819,187 @@ public partial class DeniaFormOverlaySync : Node
         catch { }
     }
 
+    private DeniaFormSwitchVisual? EnsureSwitchVisual()
+    {
+        if (GodotObject.IsInstanceValid(_switchVisual))
+            return _switchVisual;
+        var visuals = _creatureNode?.Visuals;
+        if (visuals == null || !GodotObject.IsInstanceValid(visuals))
+            return null;
+        var sw = new DeniaFormSwitchVisual
+        {
+            Name = "DeniaFormSwitchVisual",
+            Visible = false,
+            ZIndex = 4
+        };
+        visuals.AddChild(sw);
+        _switchVisual = sw;
+        return sw;
+    }
+
+    private void FinishSwitchToTargetImmediately()
+    {
+        if (!IsTransitioning)
+            return;
+        _switchVisual?.Cancel();
+        if (_state == AnimState.Dead)
+            return;
+        SetRectVisual(_pink, !_targetIsBlack, 1f, 1f, 0f);
+        SetRectVisual(_black, _targetIsBlack, 1f, 1f, 0f);
+        if (_creatureNode?.Entity != null)
+            SyncLowHealth(_creatureNode.Entity);
+        ApplyTransforms();
+    }
+
+    private void OnFormSwitchFinished()
+    {
+        if (_state == AnimState.Dead)
+            return;
+        SetRectVisual(_pink, !_targetIsBlack, 1f, 1f, 0f);
+        SetRectVisual(_black, _targetIsBlack, 1f, 1f, 0f);
+        if (_creatureNode?.Entity != null)
+            SyncLowHealth(_creatureNode.Entity);
+        ApplyTransforms();
+    }
+
     public void SetForm(bool isBlack)
     {
         StopSingleHit();
         if (_state == AnimState.Dead) return;
         ResetBodyAnimation();
         _state = AnimState.Idle;
+
+        bool wasInitialized = _hasFormInitialized;
+        _hasFormInitialized = true;
+        bool canAnimateSwitch = wasInitialized
+            && _useCodeAnimation
+            && _hasBaseLayout
+            && _targetIsBlack != isBlack
+            && _creatureNode != null
+            && GodotObject.IsInstanceValid(_creatureNode)
+            && !DeniaFormPatch.IsDying(_creatureNode)
+            && _creatureNode.Entity?.IsDead != true;
+        _targetIsBlack = isBlack;
+
+        if (canAnimateSwitch)
+        {
+            var sw = EnsureSwitchVisual();
+            if (sw != null)
+            {
+                sw.Position = _baseLocalPos + new Vector2(_baseSize.X * 0.5f, _baseSize.Y);
+                sw.Scale = Vector2.One * (_baseSize.Y / sw.LayoutHeight);
+                sw.SetFacing(_creatureNode?.Body?.Scale.X < 0);
+                EnsureParentAllowsOverflow();
+                float speedScale = DeniaFormPatch.IsFastMode() ? 2.2f : 1f;
+                if (sw.Play(isBlack, speedScale, OnFormSwitchFinished))
+                {
+                    SetRectVisual(_pink, false, 1f, 1f, 0f);
+                    SetRectVisual(_black, false, 1f, 1f, 0f);
+                    if (_creatureNode?.Entity != null)
+                        SyncLowHealth(_creatureNode.Entity);
+                    ApplyTransforms();
+                    return;
+                }
+            }
+        }
+
+        _switchVisual?.Cancel();
         SetRectVisual(_pink, !isBlack, 1f, 1f, 0f);
         SetRectVisual(_black, isBlack, 1f, 1f, 0f);
+        if (_creatureNode?.Entity != null)
+            SyncLowHealth(_creatureNode.Entity);
         ApplyTransforms();
     }
 
     public void PlayDeath()
     {
         if (_state == AnimState.Dead) return;
+        _switchVisual?.Cancel();
         StopSingleHit();
         ResetBodyAnimation();
         if (_creatureNode != null && GodotObject.IsInstanceValid(_creatureNode))
             DeniaFormPatch.SetDying(_creatureNode, true);
-        // 2026-11-15：用户不需要死亡动画，两态现在直接保留静态能量形象。
         _state = AnimState.Dead;
+        if (_useCodeAnimation)
+        {
+            bool isBlack = IsCurrentlyBlack();
+            SetRectVisual(_pink, !isBlack, 1f, 1f, 0f);
+            SetRectVisual(_black, isBlack, 1f, 1f, 0f);
+            SetRectVisual(_corpse, false, 1f, 1f, 0f);
+            (isBlack ? _black : _pink)?.GetNodeOrNull<DeniaCodeRigIdleVisual>("Body/RealtimeIdle")?.PlayDeathAnim();
+            EnsureParentAllowsOverflow();
+            ApplyTransforms();
+            return;
+        }
+        // 视频模式保留静态能量死亡形象。
         SetRectVisual(_pink, false, 1f, 1f, 0f);
         SetRectVisual(_black, false, 1f, 1f, 0f);
         SetRectVisual(_corpse, true, 1f, 1f, 0f);
         EnsureParentAllowsOverflow();
         ApplyTransforms();
+    }
+
+    internal void SyncLowHealth(Creature creature)
+    {
+        if (!_useCodeAnimation || creature == null) return;
+        bool low = creature.GetHpPercentRemaining() <= 0.25;
+        foreach (var overlay in new[] { _pink, _black })
+            overlay?.GetNodeOrNull<DeniaCodeRigIdleVisual>("Body/RealtimeIdle")?.SetLowHealth(low);
+    }
+
+    internal bool IsCodeHurtPlaying()
+    {
+        if (!_useCodeAnimation || _state == AnimState.Dead) return false;
+        return ActiveCodeRig?.IsPlayingHurtAnim == true;
+    }
+
+    internal bool IsCodeIdlePlaying()
+    {
+        if (!_useCodeAnimation || _state == AnimState.Dead) return false;
+        return ActiveCodeRig?.IsPlayingIdleAnim == true;
+    }
+
+    internal void TriggerPinkCodeAnim(string trigger, Creature creature)
+    {
+        if (!_useCodeAnimation) return;
+        bool isCombatInterrupt = string.Equals(trigger, "Attack", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trigger, "Cast", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trigger, "PowerUp", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trigger, "Hit", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trigger, "Hurt", StringComparison.OrdinalIgnoreCase);
+        if (isCombatInterrupt && IsTransitioning)
+            FinishSwitchToTargetImmediately();
+
+        var rig = ActiveCodeRig;
+        if (rig == null) return;
+
+        if (string.Equals(trigger, "Attack", StringComparison.OrdinalIgnoreCase))
+        {
+            rig.PlayOneShotTrigger("attack");
+            return;
+        }
+        if (string.Equals(trigger, "Cast", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trigger, "PowerUp", StringComparison.OrdinalIgnoreCase))
+        {
+            rig.PlayOneShotTrigger("cast");
+            return;
+        }
+        if (string.Equals(trigger, "Hit", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(trigger, "Hurt", StringComparison.OrdinalIgnoreCase))
+        {
+            rig.PlayOneShotTrigger("hurt");
+            return;
+        }
+        if (string.Equals(trigger, "Relaxed", StringComparison.OrdinalIgnoreCase))
+        {
+            rig.SetRelaxed(true);
+            return;
+        }
+        if (string.Equals(trigger, "Idle", StringComparison.OrdinalIgnoreCase))
+        {
+            rig.SetRelaxed(false);
+            SyncLowHealth(creature);
+        }
     }
 
     private bool IsCurrentlyBlack()
@@ -846,6 +1098,9 @@ public partial class DeniaFormOverlaySync : Node
                 needLayout = true;
             if (needLayout) DeniaFormPatch.SyncOverlayLayout(_creatureNode!);
 
+            if (IsTransitioning)
+                _switchVisual!.Advance(delta);
+
             ApplyTransforms();
         }
         catch { }
@@ -892,6 +1147,7 @@ public partial class DeniaFormOverlaySync : Node
                 _preview!.QueueFree();
             else
             {
+                _switchVisual?.Cancel();
                 if (_preview!.ReplacesBody)
                 {
                     if (_pink != null) _pink.Visible = false;
@@ -900,6 +1156,19 @@ public partial class DeniaFormOverlaySync : Node
                 _preview!.Position = pos + new Vector2(_baseSize.X * 0.5f, _baseSize.Y);
                 _preview.Scale = Vector2.One * (_baseSize.Y / _preview.LayoutHeight);
                 _preview.SetFacing(_creatureNode?.Body?.Scale.X < 0);
+            }
+        }
+        else if (IsTransitioning)
+        {
+            if (_state is AnimState.Dead || _creatureNode?.Entity.IsDead == true)
+                _switchVisual!.Cancel();
+            else
+            {
+                if (_pink != null) _pink.Visible = false;
+                if (_black != null) _black.Visible = false;
+                _switchVisual!.Position = pos + new Vector2(_baseSize.X * 0.5f, _baseSize.Y);
+                _switchVisual.Scale = Vector2.One * (_baseSize.Y / _switchVisual.LayoutHeight);
+                _switchVisual.SetFacing(_creatureNode?.Body?.Scale.X < 0);
             }
         }
 
@@ -943,12 +1212,25 @@ public static class DeniaAnimTriggerPatch
                 return;
             }
 
-            if (string.Equals(trigger, "Revive", StringComparison.OrdinalIgnoreCase)
-                || string.Equals(trigger, "Idle", StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(trigger, "Revive", StringComparison.OrdinalIgnoreCase))
             {
                 if (DeniaFormPatch.IsDying(__instance))
                     DeniaFormPatch.PlayRevive(creature);
                 return;
+            }
+
+            if (string.Equals(trigger, "Idle", StringComparison.OrdinalIgnoreCase))
+            {
+                if (DeniaFormPatch.IsDying(__instance))
+                    DeniaFormPatch.PlayRevive(creature);
+                else
+                    DeniaFormPatch.TriggerCodeAnim(creature, trigger);
+                return;
+            }
+
+            if (DeniaModConfig.UseCodeAnimation)
+            {
+                DeniaFormPatch.TriggerCodeAnim(creature, trigger);
             }
 
         }
@@ -984,6 +1266,16 @@ public static class DeniaBeforeCardPlayedAnimPatch
 
             // 粉态等攻击指令确定段数后只启动一种动作；黑态现在共用此入口。
             DeniaPinkAttackRule.Begin(card, creature, true, cardPlay);
+
+            // 代码动画（粉态与黑态）：非纯加格挡技能牌与能力牌在出牌前同步播放施法动作，纯防御牌仅出护盾不抬手。
+            if (DeniaModConfig.UseCodeAnimation && DeniaSkillCastRule.ShouldTriggerCast(card))
+            {
+                string animTrigger = card.Type == MegaCrit.Sts2.Core.Entities.Cards.CardType.Power ? "PowerUp" : "Cast";
+                await MegaCrit.Sts2.Core.Commands.CreatureCmd.TriggerAnim(
+                    creature,
+                    animTrigger,
+                    creature.Player?.Character?.CastAnimDelay ?? 0.2f);
+            }
         }
         catch { }
     }

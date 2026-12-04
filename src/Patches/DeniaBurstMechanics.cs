@@ -158,15 +158,15 @@ public static class DeniaExtraBurstCapPatch
         var pwr = applier.GetPower<DeniaExtraBurstCapPower>();
         if (pwr == null || pwr.Amount <= 0) return;
 
-        int extra = pwr.ExtraAmount;
+        int extraCap = pwr.ExtraCap;
         if (AemeathFusionBurstState.GetFusionBurstCap(target) >= 40)
         {
-            __state = extra;
+            __state = pwr.ExtraMelt;
             amount = 0;
             return;
         }
 
-        amount += extra;
+        amount += extraCap;
     }
 
     public static void Postfix(Creature target, Creature applier, CardModel source, int __state, ref Task<bool> __result)

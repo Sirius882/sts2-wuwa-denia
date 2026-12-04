@@ -123,6 +123,9 @@ public partial class DeniaGameOverDeathOverlay : Node2D
             }
             catch { }
 
+            if (DeniaModConfig.UseCodeAnimation)
+                return;
+
             TryCreate(visuals, center, size, flip, () => HideCreaturePlaceholder(visuals), isBlack);
         }
         catch
@@ -138,6 +141,14 @@ public partial class DeniaGameOverDeathOverlay : Node2D
             if (merchantVisual == null || !GodotObject.IsInstanceValid(merchantVisual)
                 || merchantVisual.GetNodeOrNull<DeniaGameOverDeathOverlay>(NodeName) != null)
                 return;
+
+            if (DeniaModConfig.UseCodeAnimation
+                && merchantVisual.GetNodeOrNull<DeniaPinkIdleVisual>("DeniaMerchRig") is { } merchRig
+                && GodotObject.IsInstanceValid(merchRig))
+            {
+                merchRig.PlayDeathAnim();
+                return;
+            }
 
             // DeniaMerchantPatch 已将此 sprite 作为达妮娅商店立绘，借其位置与比例保持布局不变。
             Sprite2D? source = merchantVisual.GetNodeOrNull<Sprite2D>("DeniaMerchSprite");

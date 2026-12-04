@@ -24,7 +24,7 @@ public sealed class DeniaSmelt : DeniaCard
         new[] { TuneStrainKeywords.TuneStrainResponse };
 
     protected override IEnumerable<DynamicVar> CanonicalVars =>
-        new DynamicVar[] { new BlockVar(10m, ValueProp.Move) };
+        new DynamicVar[] { new BlockVar(8m, ValueProp.Move) };
 
     public override string PortraitPath =>
         "res://images/packed/card_portraits/denia/card_face_smelt.png";
@@ -52,6 +52,6 @@ public sealed class DeniaSmelt : DeniaCard
 
     protected override void OnUpgrade()
     {
-        DynamicVars.Block.UpgradeValueBy(5m);
+        DynamicVars.Block.UpgradeValueBy(3m);
     }
 }

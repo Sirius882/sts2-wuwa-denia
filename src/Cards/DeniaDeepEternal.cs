@@ -21,6 +21,8 @@ public sealed class DeniaDeepEternal : DeniaCard
 {
     public override int CurrentDarkCoreCost => 2;
 
+    public override IEnumerable<CardKeyword> CanonicalKeywords => new[] { CardKeyword.Exhaust };
+
     public override string PortraitPath =>
         "res://images/packed/card_portraits/denia/card_face_deep_eternal.png";
 
@@ -29,7 +31,7 @@ public sealed class DeniaDeepEternal : DeniaCard
 
     public override List<(string, string)>? Localization =>
         new CardLoc(Title: "深黯、终末、恒常",
-            Description: "对全体敌人提升3点聚爆上限，然后{IfUpgraded:show:对随机2位敌人各触发1次无条件引爆。如果敌方只有1个目标，则将其引爆2次|对随机1位敌人触发1次无条件引爆}。在接下来2回合内，每回合对全体敌人附加上限{IfUpgraded:show:1/2|1/3}的聚爆，并提升3点聚爆上限。若处于黑色形态，切换粉色形态。持续附加聚爆的效果不可叠加。\n黯核强化：回复1能量。");
+            Description: "对全体敌人提升3点聚爆上限，然后对随机1位敌人触发1次无条件引爆。在接下来2回合内，每回合对全体敌人附加上限1/3的聚爆，并提升3点聚爆上限。若处于黑色形态，切换粉色形态。持续附加聚爆的效果不可叠加。\n黯核强化：回复1能量。");
 
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
@@ -40,32 +42,21 @@ public sealed class DeniaDeepEternal : DeniaCard
         foreach (var enemy in enemies)
             await AemeathFusionBurstState.TryIncreaseFusionBurstCap(enemy, 3, Owner.Creature, this);
 
-        // 2. 无条件引爆（绕开回到远方/从远方/轻唤附加联动）
-        var remainingTargets = enemies.ToList();
-        int detonations = IsUpgraded ? 2 : 1;
-        for (int i = 0; i < detonations; i++)
+        // 2. 对随机1位敌人触发无条件引爆（绕开回到远方/从远方/轻唤附加联动）
+        var randomEnemy = Owner.RunState.Rng.CombatTargets.NextItem(enemies);
+        if (randomEnemy != null)
         {
-            var candidates = remainingTargets.Where(e => !e.IsDead).ToArray();
-            if (candidates.Length == 0) break;
-            var randomEnemy = Owner.RunState.Rng.CombatTargets.NextItem(candidates);
-            if (randomEnemy == null) break;
             using (DeniaBurstFillGuard.Enter())
             {
                 await AemeathFusionBurstState.TryAddFusionBurst(randomEnemy, 40, Owner.Creature, this);
             }
-            if (enemies.Length > 1) remainingTargets.Remove(randomEnemy);
         }
 
         // 3. 黯核强化（在切换形态前消耗）：回复能量，不改变持续回合。
         if (await TrySpendDarkCore(play))
             await PlayerCmd.GainEnergy(1, Owner);
         if (Owner.Creature.GetPower<DeniaDeepEternalPower>() == null)
-        {
-            if (IsUpgraded)
-                await PowerCmd.Apply<DeniaDeepEternalPlusPower>(ctx, Owner.Creature, 2, Owner.Creature, this);
-            else
-                await PowerCmd.Apply<DeniaDeepEternalPower>(ctx, Owner.Creature, 2, Owner.Creature, this);
-        }
+            await PowerCmd.Apply<DeniaDeepEternalPower>(ctx, Owner.Creature, 2, Owner.Creature, this);
 
         // 4. 若处于黑色形态，切换到粉色（最后做）
         if (DeniaFormHelper.IsBlack(Owner.Creature))
@@ -74,7 +65,7 @@ public sealed class DeniaDeepEternal : DeniaCard
 
     protected override void OnUpgrade()
     {
-        // 升级提高即时引爆次数和持续聚爆比例。
+        RemoveKeyword(CardKeyword.Exhaust);
     }
 }
 
@@ -114,9 +105,4 @@ public class DeniaDeepEternalPower : CustomPowerModel
 
         await PowerCmd.ModifyAmount(new ThrowingPlayerChoiceContext(), this, -1m, Owner, null!);
     }
-}
-
-public sealed class DeniaDeepEternalPlusPower : DeniaDeepEternalPower
-{
-    protected override int RatioDenominator => 2;
 }
