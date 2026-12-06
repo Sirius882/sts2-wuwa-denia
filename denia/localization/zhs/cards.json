@@ -248,5 +248,11 @@
   "DENIA-DENIA_ITS_MY_TURN_SWITCH_CHOICE.title": "切换到粉色形态",
   "DENIA-DENIA_ITS_MY_TURN_SWITCH_CHOICE.description": "切换到[color=#9A6A18]粉色形态[/color]，不消耗黯核。",
   "DENIA-DENIA_ITS_MY_TURN_STAY_BLACK_CHOICE.title": "保留黑色形态",
-  "DENIA-DENIA_ITS_MY_TURN_STAY_BLACK_CHOICE.description": "消耗1点黯核，不切换到[color=#9A6A18]粉色形态[/color]。"
+  "DENIA-DENIA_ITS_MY_TURN_STAY_BLACK_CHOICE.description": "消耗1点黯核，不切换到[color=#9A6A18]粉色形态[/color]。",
+  "DENIA-DENIA_LIGHT_AND_DARK.title": "光与暗",
+  "DENIA-DENIA_LIGHT_AND_DARK.description": "{IfUpgraded:show:抽3张牌。选择至多2张手牌消耗，每消耗1张获得1能量。|选择至多2张手牌消耗，每消耗1张获得1能量。抽2张牌。}",
+  "DENIA-DENIA_LAHAI_ROI_CUBE.title": "拉海洛方块",
+  "DENIA-DENIA_LAHAI_ROI_CUBE.description": "造成{Damage:diff()}点伤害{IfUpgraded:show:2|1}次。恢复1能量。",
+  "DENIA-DENIA_VIDEO_GAME.title": "电玩",
+  "DENIA-DENIA_VIDEO_GAME.description": "每回合首次[color=#9A6A18]聚爆[/color][color=#9A6A18]引爆[/color]时，向手牌中加入1张{IfUpgraded:show:“拉海洛方块+”|“拉海洛方块”}。"
 }

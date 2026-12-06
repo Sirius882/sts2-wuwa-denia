@@ -964,5 +964,11 @@
   "DENIA-DENIA_EXTRA_BURST_UPGRADED_ENHANCED_POWER.smartDescription": "所有附加聚爆效果额外附加1+目标聚爆上限1/8的层数。不可叠加，可以覆盖方式升级。",
   "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.title": "从远方",
   "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.description": "附加聚爆上限时额外附加5层。若目标聚爆上限已满40，改为熔解3次。不可叠加。",
-  "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.smartDescription": "附加聚爆上限时额外附加5层。若目标聚爆上限已满40，改为熔解3次。不可叠加。"
+  "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.smartDescription": "附加聚爆上限时额外附加5层。若目标聚爆上限已满40，改为熔解3次。不可叠加。",
+  "DENIA-DENIA_VIDEO_GAME_POWER.title": "电玩",
+  "DENIA-DENIA_VIDEO_GAME_POWER.description": "每回合首次聚爆引爆时，向手牌中加入拉海洛方块。",
+  "DENIA-DENIA_VIDEO_GAME_POWER.smartDescription": "每回合首次聚爆引爆时，向手牌中加入{Amount}张拉海洛方块。",
+  "DENIA-DENIA_VIDEO_GAME_PLUS_POWER.title": "电玩+",
+  "DENIA-DENIA_VIDEO_GAME_PLUS_POWER.description": "每回合首次聚爆引爆时，向手牌中加入拉海洛方块+。",
+  "DENIA-DENIA_VIDEO_GAME_PLUS_POWER.smartDescription": "每回合首次聚爆引爆时，向手牌中加入{Amount}张拉海洛方块+。"
 }

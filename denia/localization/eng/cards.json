@@ -248,5 +248,11 @@
   "DENIA-DENIA_ITS_MY_TURN_SWITCH_CHOICE.title": "Switch to Pink Form",
   "DENIA-DENIA_ITS_MY_TURN_SWITCH_CHOICE.description": "Switch to [color=#9A6A18]Pink Form[/color] without spending Dark Core.",
   "DENIA-DENIA_ITS_MY_TURN_STAY_BLACK_CHOICE.title": "Stay in Black Form",
-  "DENIA-DENIA_ITS_MY_TURN_STAY_BLACK_CHOICE.description": "Spend 1 Dark Core to stay in [color=#9A6A18]Black Form[/color]."
+  "DENIA-DENIA_ITS_MY_TURN_STAY_BLACK_CHOICE.description": "Spend 1 Dark Core to stay in [color=#9A6A18]Black Form[/color].",
+  "DENIA-DENIA_LIGHT_AND_DARK.title": "Light and Dark",
+  "DENIA-DENIA_LIGHT_AND_DARK.description": "{IfUpgraded:show:Draw 3 cards. Choose up to 2 cards in your Hand to Exhaust; gain 1 Energy for each card Exhausted.|Choose up to 2 cards in your Hand to Exhaust; gain 1 Energy for each card Exhausted. Draw 2 cards.}",
+  "DENIA-DENIA_LAHAI_ROI_CUBE.title": "Lahai-Roi Cube",
+  "DENIA-DENIA_LAHAI_ROI_CUBE.description": "Deal {Damage:diff()} damage {IfUpgraded:show:2|1} {IfUpgraded:show:times|time}. Gain 1 Energy.",
+  "DENIA-DENIA_VIDEO_GAME.title": "Video Game",
+  "DENIA-DENIA_VIDEO_GAME.description": "The first time [color=#9A6A18]Fusion Burst[/color] detonates each turn, add 1 {IfUpgraded:show:Lahai-Roi Cube+|Lahai-Roi Cube} to your Hand."
 }
