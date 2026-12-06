@@ -980,5 +980,11 @@
   "DENIA-DENIA_EXTRA_BURST_UPGRADED_ENHANCED_POWER.smartDescription": "All Fusion Burst applications add stacks equal to 1 plus 1/8 of the target's Cap. Does not stack; a stronger version can replace it.",
   "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.title": "From Afar",
   "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.description": "All Fusion Burst Cap increases raise Cap by 5 additional. If Cap is already 40, Melt 3 instead. Does not stack.",
-  "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.smartDescription": "All Fusion Burst Cap increases raise Cap by 5 additional. If Cap is already 40, Melt 3 instead. Does not stack."
+  "DENIA-DENIA_EXTRA_BURST_CAP_UPGRADED_ENHANCED_POWER.smartDescription": "All Fusion Burst Cap increases raise Cap by 5 additional. If Cap is already 40, Melt 3 instead. Does not stack.",
+  "DENIA-DENIA_VIDEO_GAME_POWER.title": "Video Game",
+  "DENIA-DENIA_VIDEO_GAME_POWER.description": "The first time Fusion Burst detonates each turn, add a Lahai-Roi Cube to your Hand.",
+  "DENIA-DENIA_VIDEO_GAME_POWER.smartDescription": "The first time Fusion Burst detonates each turn, add {Amount} Lahai-Roi Cube to your Hand.",
+  "DENIA-DENIA_VIDEO_GAME_PLUS_POWER.title": "Video Game+",
+  "DENIA-DENIA_VIDEO_GAME_PLUS_POWER.description": "The first time Fusion Burst detonates each turn, add a Lahai-Roi Cube+ to your Hand.",
+  "DENIA-DENIA_VIDEO_GAME_PLUS_POWER.smartDescription": "The first time Fusion Burst detonates each turn, add {Amount} Lahai-Roi Cube+ to your Hand."
 }
